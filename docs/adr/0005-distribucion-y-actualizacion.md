@@ -211,6 +211,7 @@ Se resolverán con prototipos y al preparar la primera versión:
 - ¿Cada cuánto debe la aplicación buscar versiones nuevas?
 - ¿Hace falta poder posponer una actualización de seguridad, o debe insistirse más?
 - ¿Cuántos centros piloto aceptarían recibir versiones de prueba?
+- ¿Qué pasa si la réplica ya se actualizó y se convierte en servidor antes de que se actualice la computadora? Al volver, la computadora tiene la versión vieja, que no entiende el protocolo nuevo, así que no puede ser réplica ni entregar sus registros pendientes de revisar ([ADR-0002](0002-continuidad-del-servidor-local.md#garantías-del-protocolo)). Una posibilidad es que, al detectarlo, la computadora deje de aceptar registros y solo permita actualizarse, conservando esos registros para entregarlos después ([arquitectura](../arquitectura.md#5-escenarios), escenario 7).
 
 ## Referencias
 

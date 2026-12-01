@@ -1,0 +1,32 @@
+% Estados de una solicitud de insumos (flujo-de-insumos.md): de recibida a
+% atendida, cancelada o vencida.
+\documentclass[tikz,border=0pt]{standalone}
+\input{estilo}
+
+\tikzset{
+  estado/.style={draw=#1, fill=#1!10, line width=0.9pt, rounded corners=7pt, minimum height=1.05cm,
+    minimum width=2.4cm, align=center, font=\footnotesize\bfseries},
+  estado/.default=azul,
+  final/.style={double, double distance=1.2pt},
+  paso/.style={-{Latex[length=2.2mm]}, line width=0.8pt},
+  accion/.style={font=\scriptsize, fill=white, inner sep=1.5pt, align=center},
+}
+\newcommand{\cod}[1]{{\tiny\ttfamily\mdseries #1}\\[-1pt]}
+
+\begin{document}
+\begin{tikzpicture}[diagrama, x=1cm, y=1cm]
+  \node[estado=gris] (S1) at (0,0) {\cod{S1}Recibida};
+  \node[estado] (S2) at (4,0) {\cod{S2}Respondida};
+  \node[estado, minimum width=2.7cm] (S3) at (8.2,0) {\cod{S3}Parcialmente\\atendida};
+  \node[estado=verde, final] (S4) at (12.4,0) {\cod{S4}Atendida};
+  \node[estado=rojo, final, minimum width=2.7cm] (S5) at (6.1,-2.7) {\cod{S5}Cancelada\\o vencida};
+  \draw[paso] (S1) -- node[accion, above=4pt]{responder\\(compromiso)} (S2);
+  \draw[paso] (S2) -- node[accion, above=4pt]{enviar\\una parte} (S3);
+  \draw[paso] (S3) -- node[accion, above=4pt]{enviar\\el resto} (S4);
+  \draw[paso] (S2.north) to[out=40, in=140] node[accion, above]{enviar todo} (S4.north);
+  \draw[paso] (S1.south) |- (S5.west);
+  \draw[paso] (S2.south) -- (S5.north west);
+  \draw[paso] (S3.south) -- (S5.north east);
+  \node[accion] at (2.2,-1.95) {cancelar o vencer};
+\end{tikzpicture}
+\end{document}

@@ -32,10 +32,14 @@ Se desarrollarán por etapas:
 
 ## Documentos
 
-- [Planteamiento del problema y propuesta (español)](docs/planteamiento.md)
-- [Problem statement and proposal (English)](docs/proposal-en.md)
-- [Decisiones de arquitectura](docs/adr/README.md)
-- [Modelo de datos](docs/modelo-de-datos/README.md)
+| Pregunta | Documento |
+|---|---|
+| ¿Qué problema resuelve el proyecto? | [Planteamiento del problema y propuesta](docs/planteamiento.md) · [English](docs/proposal-en.md) |
+| ¿Cómo funciona un centro de acopio? | [Flujo de insumos](docs/flujo-de-insumos.md) |
+| ¿Cómo está hecho el sistema? | [Arquitectura](docs/arquitectura.md) |
+| ¿Por qué está hecho así? | [Decisiones de arquitectura (ADR)](docs/adr/README.md) |
+| ¿Qué información guarda? | [Modelo de datos](docs/modelo-de-datos/README.md) |
+| ¿Cómo se participa y cómo se documenta? | [Guía para participar](CONTRIBUTING.md) · [Guías](docs/guias/documentacion.md) |
 
 ## Base tecnológica
 
