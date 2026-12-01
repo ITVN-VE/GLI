@@ -35,7 +35,7 @@ Se desarrollarán por etapas:
 | Pregunta | Documento |
 |---|---|
 | ¿Qué problema resuelve el proyecto? | [Planteamiento del problema y propuesta](docs/planteamiento.md) · [English](docs/proposal-en.md) |
-| ¿Cómo funciona un centro de acopio? | [Flujo de insumos](docs/flujo-de-insumos.md) |
+| ¿Cómo funciona un centro de acopio? | [Flujo de insumos](docs/logica/flujo-de-insumos.md) |
 | ¿Cómo está hecho el sistema? | [Arquitectura](docs/arquitectura.md) |
 | ¿Por qué está hecho así? | [Decisiones de arquitectura (ADR)](docs/adr/README.md) |
 | ¿Qué información guarda? | [Modelo de datos](docs/modelo-de-datos/README.md) |

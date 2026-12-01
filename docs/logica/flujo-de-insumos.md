@@ -2,11 +2,11 @@
 
 Este documento describe cómo se mueve un insumo dentro de un centro de acopio, desde que llega hasta que sale. Lo describe como una **máquina de estados**: los *estados* en los que puede estar un insumo y las *acciones* que lo llevan de uno a otro.
 
-Es la base del sistema de inventario. Cada acción del flujo será un **movimiento** registrado en el inventario, y el [modelo de datos](modelo-de-datos/README.md) se diseñará a partir de él. En la [arquitectura](arquitectura.md) forma parte de la vista lógica.
+Es la base del sistema de inventario. Cada acción del flujo será un **movimiento** registrado en el inventario, y el [modelo de datos](../modelo-de-datos/README.md) se diseñará a partir de él. En la [arquitectura](../arquitectura.md) forma parte de la vista lógica.
 
 > **El flujo es una hipótesis.** Está construido con las primeras entrevistas a voluntarios de centros de acopio y con el estudio de otros sistemas de logística humanitaria, como Sahana Eden y Boxtribute. Cada entrevista lo confirma, lo corrige o lo amplía. Si una entrevista contradice el diagrama, se cambia el diagrama.
 
-![Flujo de un insumo en el centro de acopio: entra desde el donante, se revisa, se guarda, se aparta para una solicitud, se empaca y sale hacia un destino; lo que no sirve pasa a merma y se redistribuye a otra organización](diagramas/flujo-de-insumos.png)
+![Flujo de un insumo en el centro de acopio: entra desde el donante, se revisa, se guarda, se aparta para una solicitud, se empaca y sale hacia un destino; lo que no sirve pasa a merma y se redistribuye a otra organización](../diagramas/flujo-de-insumos.png)
 
 ## Cómo leer el diagrama
 
@@ -73,13 +73,13 @@ Un elemento se considera **confirmado** cuando lo cuentan al menos tres centros 
 | `X2` | Solicitante | Pide insumos: un refugio, una zona afectada, otro centro, alguien que coordina un directorio. |
 | `X3` | Destino | Recibe lo despachado: zona afectada, refugio u organización. |
 | `X4` | Organización receptora | Recibe la merma: iglesias y fundaciones que pueden aprovecharla. |
-| `X5` | Personas | Reciben directamente en el centro: afectados, vecinos, familias. El sistema no registra sus datos personales ([planteamiento](planteamiento.md), sección 6). |
+| `X5` | Personas | Reciben directamente en el centro: afectados, vecinos, familias. El sistema no registra sus datos personales ([planteamiento](../planteamiento.md), sección 6). |
 
 ## Solicitudes
 
 Una solicitud no mueve insumos por sí sola. Es información que llega de fuera y provoca acciones dentro del centro: comprometer (`A5`), empacar (`A7`) y despachar (`A8`). Por eso tiene su propia máquina de estados.
 
-![Estados de una solicitud: recibida, respondida con un compromiso, parcialmente atendida y atendida; desde cualquiera de los tres primeros puede cancelarse o vencer](diagramas/solicitudes.png)
+![Estados de una solicitud: recibida, respondida con un compromiso, parcialmente atendida y atendida; desde cualquiera de los tres primeros puede cancelarse o vencer](../diagramas/solicitudes.png)
 
 | Código | Estado | Qué significa |
 |---|---|---|
@@ -103,14 +103,14 @@ Hay condiciones que no son un paso del flujo, pero lo afectan entero:
 
 | Código | Tema | Dónde se trata |
 |---|---|---|
-| `T1` | Personas y roles: quién hace cada acción y quién decide | [ADR-0003: Usuarios y acceso](adr/0003-usuarios-y-acceso.md) |
-| `T2` | Registro e información: cómo se anota cada movimiento | [Arquitectura](arquitectura.md), vista de procesos |
-| `T3` | Infraestructura: electricidad, red y dispositivos | [ADR-0001](adr/0001-modelo-de-despliegue.md) y [ADR-0004](adr/0004-red-local-del-centro.md) |
+| `T1` | Personas y roles: quién hace cada acción y quién decide | [ADR-0003: Usuarios y acceso](../adr/0003-usuarios-y-acceso.md) |
+| `T2` | Registro e información: cómo se anota cada movimiento | [Arquitectura](../arquitectura.md), vista de procesos |
+| `T3` | Infraestructura: electricidad, red y dispositivos | [ADR-0001](../adr/0001-modelo-de-despliegue.md) y [ADR-0004](../adr/0004-red-local-del-centro.md) |
 | `T4` | Ciclo de vida del centro: cómo abre, cuánto dura y cómo cierra | Pendiente |
 | `T5` | Insumos especiales: medicinas, alimentos perecederos, ropa | Pendiente: clasificación de insumos |
 
 ## Relación con el modelo de datos
 
 - **Cada acción será un tipo de movimiento** del inventario, con su cantidad, su unidad, quién la hizo y cuándo.
-- **Las existencias se calculan** sumando los movimientos, en lugar de guardarse como un número que se sobrescribe. Así encaja con el registro de cambios del [ADR-0002](adr/0002-continuidad-del-servidor-local.md) y con los registros que llegan tarde del [ADR-0004](adr/0004-red-local-del-centro.md). La decisión se tomará en el ADR del modelo de inventario.
-- **Las tablas de productos, ubicaciones, cajas y movimientos** se diseñarán cuando las entrevistas confirmen el flujo ([pendiente de diseñar](modelo-de-datos/README.md#pendiente-de-diseñar)).
+- **Las existencias se calculan** sumando los movimientos, en lugar de guardarse como un número que se sobrescribe. Así encaja con el registro de cambios del [ADR-0002](../adr/0002-continuidad-del-servidor-local.md) y con los registros que llegan tarde del [ADR-0004](../adr/0004-red-local-del-centro.md). La decisión se tomará en el ADR del modelo de inventario.
+- **Las tablas de productos, ubicaciones, cajas y movimientos** se diseñarán cuando las entrevistas confirmen el flujo ([pendiente de diseñar](../modelo-de-datos/README.md#pendiente-de-diseñar)).

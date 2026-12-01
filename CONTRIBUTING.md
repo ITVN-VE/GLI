@@ -21,7 +21,7 @@ Lee los documentos en este orden:
 
 1. [README](README.md): qué es el proyecto, en pocas líneas.
 2. [Planteamiento del problema y propuesta](docs/planteamiento.md): el problema, los objetivos, el alcance y las preguntas abiertas.
-3. [Flujo de insumos](docs/flujo-de-insumos.md): cómo se mueve un insumo dentro de un centro de acopio.
+3. [Flujo de insumos](docs/logica/flujo-de-insumos.md): cómo se mueve un insumo dentro de un centro de acopio.
 4. [Arquitectura](docs/arquitectura.md): cómo está hecho el sistema, visto desde cinco ángulos, con enlaces a cada decisión.
 5. [Decisiones de arquitectura](docs/adr/README.md): qué se ha decidido hasta ahora y por qué.
 6. [Modelo de datos](docs/modelo-de-datos/README.md): qué información guarda el sistema y cómo se organiza.

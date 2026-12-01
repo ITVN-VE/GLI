@@ -57,7 +57,7 @@ Para añadir uno nuevo, se crea un archivo en esta carpeta, con un nombre que di
 
 ## Pendiente de diseñar
 
-- **Ubicaciones, productos, cajas y movimientos:** el inventario en sí. Cada acción del [flujo de insumos](../flujo-de-insumos.md) será un tipo de movimiento. Se diseñarán a partir de las entrevistas, tomando como referencia el modelo de Boxtribute y sus limitaciones conocidas (por ejemplo, la falta de fecha de vencimiento y de registro de donaciones).
+- **Ubicaciones, productos, cajas y movimientos:** el inventario en sí. Cada acción del [flujo de insumos](../logica/flujo-de-insumos.md) será un tipo de movimiento. Se diseñarán a partir de las entrevistas, tomando como referencia el modelo de Boxtribute y sus limitaciones conocidas (por ejemplo, la falta de fecha de vencimiento y de registro de donaciones).
 - **Registro de cambios:** la tabla con los cambios numerados y sus turnos que propone el [ADR-0002](../adr/0002-continuidad-del-servidor-local.md).
 - **Sistema central:** su propio modelo, incluidas las vinculaciones con los centros. Segunda etapa.
 
