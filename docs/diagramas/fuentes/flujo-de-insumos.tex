@@ -1,0 +1,93 @@
+% Flujo de un insumo en el centro de acopio (flujo-de-insumos.md): estados (E),
+% acciones (A) y actores externos (X), agrupados en entrada, centro y salida.
+\documentclass[tikz,border=0pt]{standalone}
+\input{estilo}
+
+\tikzset{
+  estado/.style={draw=#1, fill=#1!10, line width=0.9pt, rounded corners=7pt, minimum height=1.05cm,
+    minimum width=2.4cm, align=center, font=\footnotesize\bfseries},
+  estado/.default=azul,
+  final/.style={double, double distance=1.2pt},
+  paso/.style={-{Latex[length=2.2mm]}, line width=0.8pt},
+  duda/.style={paso, dashed, rojo!80!black},
+  info/.style={{Latex[length=2mm]}-{Latex[length=2mm]}, line width=0.8pt, dotted, gris!80!black},
+  accion/.style={font=\scriptsize, fill=white, inner sep=1.5pt, align=center},
+  franja/.style={rounded corners=6pt, fill=#1!6, draw=#1!40},
+  externo/.style={rounded corners=6pt, fill=gris!6, draw=gris!60, dashed},
+  rotulo/.style={font=\scriptsize\bfseries, text=gris!40!black, align=center},
+}
+% Código del elemento, encima de su nombre.
+\newcommand{\cod}[1]{{\tiny\ttfamily\mdseries #1}\\[-1pt]}
+
+\begin{document}
+\begin{tikzpicture}[diagrama, x=1cm, y=1cm]
+  % --- Estados y actores ---
+  \node[estado=gris] (X1) at (0,0) {\cod{X1}Donante};
+  \node[estado=verde] (E1) at (3.8,0) {\cod{E1}Recibido};
+  \node[estado] (E2) at (7.6,0) {\cod{E2}En almacén};
+  \node[estado, minimum width=2.6cm] (E3) at (11.4,2.4) {\cod{E3}Comprometido};
+  \node[estado] (E4) at (15.2,0) {\cod{E4}Preparado};
+  \node[estado=naranja] (E5) at (19.0,0) {\cod{E5}Despachado};
+  \node[estado=gris, final] (E6) at (22.8,0) {\cod{E6}Entregado};
+  \node[estado=rojo] (E7) at (3.8,-2.6) {\cod{E7}Merma};
+  \node[estado=rojo, final] (E9) at (7.6,-2.6) {\cod{E9}Baja};
+  \node[estado=gris, final, minimum width=2.6cm] (E8) at (3.8,-5.4) {\cod{E8}Redistribuido};
+  \node[estado=gris] (X2) at (11.4,5.5) {\cod{X2}Solicitante};
+  \node[estado=gris, final, minimum width=2.6cm] (E10) at (22.8,2.9) {\cod{E10}Entregado\\a personas};
+
+  % --- Rótulos de los actores que reciben ---
+  \node[rotulo] (lX3) at (22.8,1.05) {{\ttfamily X3}\ Destino};
+  \node[rotulo] (lX5) at (22.8,4.2) {{\ttfamily X5}\ Personas};
+  \node[rotulo] (lX4) at (3.8,-6.35) {{\ttfamily X4}\ Organización receptora};
+
+  % --- Zonas del centro y actores externos ---
+  \begin{pgfonlayer}{zonas}
+    \draw[azul, line width=1.2pt, rounded corners=8pt] (1.9,-3.9) rectangle (20.75,4.1);
+    \fill[franja=verde] (2.15,-3.65) rectangle (5.55,3.85);
+    \fill[franja=azul] (5.8,-3.65) rectangle (16.6,3.85);
+    \fill[franja=naranja] (16.85,-3.65) rectangle (20.5,3.85);
+    \node[externo, fit=(lX3)(E6), inner sep=6pt] {};
+    \node[externo, fit=(lX5)(E10), inner sep=6pt] {};
+    \node[externo, fit=(lX4)(E8), inner sep=6pt] {};
+  \end{pgfonlayer}
+  \node[anchor=south west, font=\small\bfseries, text=azul] at (1.9,4.1) {CENTRO DE ACOPIO};
+  \node[anchor=north west, font=\scriptsize\bfseries, text=verde] at (2.25,3.8) {1. ENTRADA};
+  \node[anchor=north west, font=\scriptsize\bfseries, text=azul] at (5.9,3.8) {2. CENTRO (inventario)};
+  \node[anchor=north west, font=\scriptsize\bfseries, text=naranja] at (16.95,3.8) {3. SALIDA};
+
+  % --- Acciones: cada una es un movimiento del inventario ---
+  \draw[paso] (X1) -- node[accion, above=4pt]{\textbf{A1}\\recibir} (E1);
+  \draw[paso] (E1) -- node[accion, above=4pt]{\textbf{A2}\\apto} (E2);
+  \draw[paso] (E1) -- node[accion, left=2pt]{\textbf{A3}\\no apto} (E7);
+  \draw[paso] (E7) -- node[accion, right=2pt, pos=0.42]{\textbf{A4} redistribuir} (E8);
+  \draw[paso] (E2.north) to[out=90, in=180] node[accion, above left=-1pt]{\textbf{A5} comprometer} (E3.west);
+  \draw[paso] (E3.south west) -- node[accion, below right=-1pt]{\textbf{A6} liberar} (E2.north east);
+  \draw[paso] (E2.east) -- node[accion, above=3pt]{\textbf{A7} empacar} (E4.west);
+  \draw[paso] (E3.east) to[out=0, in=90] node[accion, above right=-1pt]{\textbf{A7} empacar} (E4.north);
+  \draw[paso] (E4) -- node[accion, above=4pt]{\textbf{A8}\\despachar} (E5);
+  \draw[paso] (E5) -- node[accion, above=4pt]{\textbf{A9}\\confirmar} (E6);
+  \draw[paso] ([xshift=-3mm]E2.south) -- node[accion, right=2pt]{\textbf{A10}\\dar de baja} ([xshift=-3mm]E9.north);
+
+  % --- Acciones por validar ---
+  \draw[duda] (E5.south west) to[bend left=22] node[accion, below=1pt]{\textbf{A11} devolver} (E2.south east);
+  \draw[duda] (E4.south west) to[bend left=16] node[accion, below=1pt]{\textbf{A12} desarmar} (E2.south east);
+  \draw[duda] ([xshift=-7mm]E2.south) -- node[accion, sloped, above=1pt]{\textbf{A13} reclasificar} (E7.east);
+  \draw[duda] (E4.north east) -- node[accion, sloped, above=1pt, pos=0.64]{\textbf{A14} entregar a personas} (E10.west);
+
+  % --- Información: no mueve insumos ---
+  \draw[info] (X2) -- node[accion, right=3pt]{pide y se le responde\\(máquina de solicitudes)} (E3);
+
+  % --- Leyenda ---
+  \begin{scope}[shift={(9.2,-5.2)}, font=\scriptsize]
+    \draw[paso] (0,0) -- (0.9,0); \node[anchor=west] at (1.0,0) {Acción vista o supuesta};
+    \draw[duda] (5.0,0) -- (5.9,0); \node[anchor=west] at (6.0,0) {Acción por validar};
+    \draw[info] (0,-0.75) -- (0.9,-0.75); \node[anchor=west] at (1.0,-0.75) {Información: no mueve insumos};
+    \node[estado=gris, final, minimum width=0.9cm, minimum height=0.42cm] at (5.45,-0.75) {};
+    \node[anchor=west] at (6.0,-0.75) {Estado final: no vuelve};
+    \node[externo, minimum width=0.9cm, minimum height=0.42cm] at (10.5,0) {};
+    \node[anchor=west] at (11.05,0) {Fuera del centro};
+    \node[estado=rojo, minimum width=0.9cm, minimum height=0.42cm] at (10.5,-0.75) {};
+    \node[anchor=west] at (11.05,-0.75) {Fuera del camino principal};
+  \end{scope}
+\end{tikzpicture}
+\end{document}
