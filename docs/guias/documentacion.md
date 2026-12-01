@@ -12,8 +12,9 @@ sistema-logistico-emergencias/
 └── docs/
     ├── planteamiento.md       ← el problema, los objetivos y el alcance
     ├── proposal-en.md         ← traducción al inglés del planteamiento
-    ├── flujo-de-insumos.md    ← cómo se mueve un insumo en un centro de acopio
-    ├── arquitectura.md        ← cómo está hecho el sistema: las cinco vistas
+    ├── arquitectura.md        ← cómo está hecho el sistema: índice de las cinco vistas
+    ├── logica/                ← vista lógica: qué hace el sistema y con qué conceptos
+    │   └── flujo-de-insumos.md  ← cómo se mueve un insumo en un centro de acopio
     ├── adr/                   ← decisiones de arquitectura
     │   ├── README.md          ← índice de todas las decisiones
     │   ├── plantilla.md
@@ -33,8 +34,8 @@ sistema-logistico-emergencias/
 | **README** | Raíz del repositorio | Presentar el proyecto a quien llega por primera vez. | Cuando cambia el estado o el enfoque del proyecto. |
 | **Guía de contribución** | `CONTRIBUTING.md` | Explicar cómo participar y cómo se trabaja. | Cuando cambia la forma de trabajar. |
 | **Planteamiento** | `docs/planteamiento.md` | Explicar el problema, los objetivos, el alcance y las preguntas abiertas. | Al cerrar cada fase del proyecto. |
-| **Flujo de insumos** | `docs/flujo-de-insumos.md` | Describir cómo se mueve un insumo en un centro de acopio, como máquina de estados. Es la base del modelo de datos. | Después de cada ronda de entrevistas que lo confirme o lo corrija. |
-| **Arquitectura** | `docs/arquitectura.md` | Describir cómo está hecho el sistema, en cinco vistas, y enlazar a los ADR y al modelo de datos. No toma decisiones: las resume. | Cada vez que un ADR cambia algo de lo que describe. |
+| **Arquitectura** | `docs/arquitectura.md` | Describir cómo está hecho el sistema, en cinco vistas, y enlazar a los documentos de cada vista, a los ADR y al modelo de datos. No toma decisiones: las resume. | Cada vez que un ADR o un documento de una vista cambia algo de lo que describe. |
+| **Documentos de una vista** | `docs/logica/` y, cuando existan, una carpeta por cada vista | Describir en detalle una parte de la arquitectura. Por ejemplo, el [flujo de insumos](../logica/flujo-de-insumos.md), que es la máquina de estados de un insumo y la base del modelo de datos. | Cuando cambia lo que describen; el flujo, después de cada ronda de entrevistas que lo confirme o lo corrija. |
 | **Decisiones de arquitectura (ADR)** | `docs/adr/` | Dejar por escrito por qué el sistema está hecho como está. | Una por cada decisión importante. |
 | **Modelo de datos** | `docs/modelo-de-datos/` | Describir qué información guarda el sistema, en qué tablas y con qué campos. Un esquema en DBML y un documento que explica cada parte del modelo. | Cada vez que se diseña o cambia una tabla. |
 | **Guías** | `docs/guias/` | Explicar normas y procedimientos del proyecto. | Cuando cambia la norma. |
@@ -42,6 +43,20 @@ sistema-logistico-emergencias/
 | **Discusión de cada cambio** | *Pull requests* de GitHub | Revisar cada cambio antes de incorporarlo. | En cada cambio. |
 
 Si un documento no encaja en ninguno de estos tipos, conviene proponerlo en un *issue* antes de crearlo.
+
+### Una carpeta por vista
+
+Los documentos que detallan la arquitectura se agrupan según la vista de [arquitectura](../arquitectura.md) a la que pertenecen:
+
+| Carpeta | Vista | Qué va ahí |
+|---|---|---|
+| `docs/logica/` | Lógica | El flujo de insumos y, más adelante, las reglas del inventario y la clasificación de insumos. |
+| `docs/procesos/` | De procesos | El modelo de concurrencia, las máquinas de estados del servidor y la réplica, y la especificación en TLA+. |
+| `docs/ux/` | Escenarios | Los principios de diseño, la arquitectura de información y las pantallas. |
+
+- **Una carpeta se crea con su primer documento**, nunca vacía. Hoy solo existe `docs/logica/`.
+- La vista física y la de desarrollo se describen por ahora en los ADR, así que no tienen carpeta propia.
+- El modelo de datos y los ADR conservan sus carpetas: el modelo de datos es la parte de la vista lógica que se convierte en tablas, y los ADR explican decisiones de todas las vistas.
 
 ## Formato
 

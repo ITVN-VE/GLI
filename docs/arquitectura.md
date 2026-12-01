@@ -12,11 +12,13 @@ Un sistema no se puede describir con un solo diagrama, porque cada pregunta pide
 
 | Vista | Pregunta que responde | Se detalla en |
 |---|---|---|
-| [1. Lógica](#1-vista-lógica) | ¿Qué hace el sistema y con qué conceptos trabaja? | [Flujo de insumos](flujo-de-insumos.md), [modelo de datos](modelo-de-datos/README.md) |
+| [1. Lógica](#1-vista-lógica) | ¿Qué hace el sistema y con qué conceptos trabaja? | [Flujo de insumos](logica/flujo-de-insumos.md), [modelo de datos](modelo-de-datos/README.md) |
 | [2. De procesos](#2-vista-de-procesos) | ¿Qué ocurre a la vez y qué pasa cuando algo falla? | [ADR-0002](adr/0002-continuidad-del-servidor-local.md), [ADR-0004](adr/0004-red-local-del-centro.md) |
 | [3. De desarrollo](#3-vista-de-desarrollo) | ¿Cómo se organiza, se numera y se publica el software? | [ADR-0005](adr/0005-distribucion-y-actualizacion.md) |
 | [4. Física](#4-vista-física) | ¿En qué equipos funciona cada parte y cómo se conectan? | [ADR-0001](adr/0001-modelo-de-despliegue.md), [ADR-0004](adr/0004-red-local-del-centro.md) |
 | [5. Escenarios](#5-escenarios) | ¿Qué pasa en situaciones concretas, y responden bien las cuatro vistas? | Todos los anteriores |
+
+Los documentos que detallan una vista van en una carpeta con su nombre, como [`logica/`](logica/flujo-de-insumos.md). Cada carpeta se crea cuando la vista tiene su primer documento ([cómo se documenta](guias/documentacion.md#una-carpeta-por-vista)).
 
 ## 1. Vista lógica
 
@@ -26,7 +28,7 @@ El sistema lleva el inventario de **un** centro de acopio: qué entra, qué hay,
 
 ![Flujo de un insumo en el centro de acopio: entra desde el donante, se revisa, se guarda, se aparta para una solicitud, se empaca y sale hacia un destino; lo que no sirve pasa a merma y se redistribuye](diagramas/flujo-de-insumos.png)
 
-- **El flujo de un insumo es una máquina de estados.** Un insumo entra, se clasifica, se guarda, se aparta para una solicitud, se empaca y sale. Cada paso es una acción que lo lleva de un estado a otro. Se describe en el [flujo de insumos](flujo-de-insumos.md).
+- **El flujo de un insumo es una máquina de estados.** Un insumo entra, se clasifica, se guarda, se aparta para una solicitud, se empaca y sale. Cada paso es una acción que lo lleva de un estado a otro. Se describe en el [flujo de insumos](logica/flujo-de-insumos.md).
 - **El inventario son movimientos.** Cada acción del flujo queda registrada como un movimiento, con su cantidad, su unidad, quién la hizo y cuándo. Las existencias se calculan sumando los movimientos, en lugar de guardarse como un número que se sobrescribe. *Pendiente de decidir en el ADR del modelo de inventario.*
 - **Las solicitudes son información, no insumos.** Un pedido no mueve nada por sí solo: provoca acciones dentro del centro, y tiene su propia máquina de estados.
 
