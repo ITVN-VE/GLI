@@ -12,6 +12,8 @@ sistema-logistico-emergencias/
 └── docs/
     ├── planteamiento.md       ← el problema, los objetivos y el alcance
     ├── proposal-en.md         ← traducción al inglés del planteamiento
+    ├── flujo-de-insumos.md    ← cómo se mueve un insumo en un centro de acopio
+    ├── arquitectura.md        ← cómo está hecho el sistema: las cinco vistas
     ├── adr/                   ← decisiones de arquitectura
     │   ├── README.md          ← índice de todas las decisiones
     │   ├── plantilla.md
@@ -31,6 +33,8 @@ sistema-logistico-emergencias/
 | **README** | Raíz del repositorio | Presentar el proyecto a quien llega por primera vez. | Cuando cambia el estado o el enfoque del proyecto. |
 | **Guía de contribución** | `CONTRIBUTING.md` | Explicar cómo participar y cómo se trabaja. | Cuando cambia la forma de trabajar. |
 | **Planteamiento** | `docs/planteamiento.md` | Explicar el problema, los objetivos, el alcance y las preguntas abiertas. | Al cerrar cada fase del proyecto. |
+| **Flujo de insumos** | `docs/flujo-de-insumos.md` | Describir cómo se mueve un insumo en un centro de acopio, como máquina de estados. Es la base del modelo de datos. | Después de cada ronda de entrevistas que lo confirme o lo corrija. |
+| **Arquitectura** | `docs/arquitectura.md` | Describir cómo está hecho el sistema, en cinco vistas, y enlazar a los ADR y al modelo de datos. No toma decisiones: las resume. | Cada vez que un ADR cambia algo de lo que describe. |
 | **Decisiones de arquitectura (ADR)** | `docs/adr/` | Dejar por escrito por qué el sistema está hecho como está. | Una por cada decisión importante. |
 | **Modelo de datos** | `docs/modelo-de-datos/` | Describir qué información guarda el sistema, en qué tablas y con qué campos. Un esquema en DBML y un documento que explica cada parte del modelo. | Cada vez que se diseña o cambia una tabla. |
 | **Guías** | `docs/guias/` | Explicar normas y procedimientos del proyecto. | Cuando cambia la norma. |
@@ -67,16 +71,20 @@ Los diagramas de todos los documentos se guardan juntos:
 ```
 docs/diagramas/
 ├── despliegue.png        ← las imágenes que se ven en los documentos
+├── flujo-de-insumos.png
 ├── replica.png
+├── solicitudes.png
 └── fuentes/              ← lo necesario para editarlas
     ├── build.sh
     ├── estilo.tex
     ├── despliegue.tex
-    └── replica.tex
+    ├── flujo-de-insumos.tex
+    ├── replica.tex
+    └── solicitudes.tex
 ```
 
 - Cada diagrama se hace en LaTeX con TikZ, en un archivo `.tex` dentro de `fuentes/`, con el mismo nombre que su imagen.
-- Todos usan el estilo común de `estilo.tex` (colores, tipo de letra e iconos), para que se vean iguales. El azul se usa para los servidores y la red local, el naranja para las réplicas y el gris para lo inactivo o secundario.
+- Todos usan el estilo común de `estilo.tex` (colores, tipo de letra e iconos), para que se vean iguales. El azul se usa para los servidores y la red local, el naranja para las réplicas y el gris para lo inactivo o secundario. En los diagramas del flujo de insumos, los colores marcan las zonas del centro: verde para la entrada, azul para el inventario, naranja para la salida y rojo para lo que sale del camino principal.
 - Para generar las imágenes se ejecuta `docs/diagramas/fuentes/build.sh`. Crea un `.png` por diagrama en `diagramas/`, con fondo blanco para que se lea también en el modo oscuro de GitHub. Para generar solo uno: `build.sh replica`.
 - En el documento se enlaza el `.png` con una ruta relativa, por ejemplo desde un ADR: `![Descripción del diagrama](../diagramas/nombre.png)`. La descripción entre corchetes es obligatoria, porque es lo que leen los lectores de pantalla.
 - Se suben al repositorio los `.tex` y los `.png`. La carpeta `fuentes/build/` se genera al compilar y no se sube.
