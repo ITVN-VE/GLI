@@ -101,7 +101,9 @@ Es la única opción que permite recuperarse en minutos sin arriesgar que el inv
 
 - **Roles.** En cada centro hay un **servidor**, que acepta los registros; como máximo una **réplica**, que mantiene una copia al día y necesita tener la aplicación instalada; y los **clientes**, que entran desde el navegador. El coordinador puede trabajar desde la propia réplica.
 - **Registro de cambios.** Cada cambio en el inventario se guarda como una entrada de un registro ordenado y numerado. La réplica recibe esas entradas en orden. Más adelante, el mismo registro servirá también para enviar los datos al sistema central.
-- **Turnos.** Cada vez que un dispositivo se convierte en servidor, el **turno** aumenta en uno. Cada entrada del registro guarda el turno en que se creó.
+- **Turnos.** Cada vez que un dispositivo se convierte en servidor, el **turno** aumenta. Cada entrada del registro guarda el turno en que se creó.
+  - **Un turno es un número acompañado del identificador del dispositivo**, por ejemplo «3 · tablet». Dos turnos se comparan primero por el número y, si empatan, por el identificador. Así **dos dispositivos nunca tienen el mismo turno**, aunque hayan calculado el mismo número sin poder comunicarse (ver *Recuperación cuando no hay réplica*).
+  - El número nuevo es el mayor que conoce el dispositivo, más uno. Antes de convertirse en servidor, el dispositivo pregunta su turno a los demás dispositivos del centro que estén a su alcance.
   - Los clientes y la réplica solo aceptan órdenes del servidor con el turno más alto que conocen.
   - Un servidor que descubre un turno mayor que el suyo deja de aceptar registros y pasa a ser réplica.
 - **Confirmación de registros.** Mientras la réplica está conectada, el servidor solo confirma un registro al voluntario cuando la réplica ya lo tiene. Si la réplica se desconecta o no responde en un tiempo máximo (por ejemplo, 2 segundos), el servidor confirma igual, sigue funcionando solo y muestra un aviso de **«Sin réplica»**. Así una réplica con poca señal nunca frena a los voluntarios ([ADR-0004](0004-red-local-del-centro.md)).
@@ -127,6 +129,8 @@ Para reducir lo que se pierde:
 
 **Al restaurar, el turno aumenta**, igual que cuando una réplica se convierte en servidor. Así, si la computadora original vuelve a funcionar con datos antiguos (por ejemplo, porque solo se había quedado sin batería), descubre que hay un turno mayor y no puede seguir aceptando registros.
 
+Quien restaura solo conoce el turno que tenían los datos cuando se guardaron, y después pudo haber otros cambios de servidor. Por ejemplo: la computadora trabaja con el turno 1 y se daña; la tablet pasa a ser servidor con el turno 2; después falla la tablet, y en otra computadora se abre el archivo de la primera, que también calcula el turno 2. Como el turno lleva el identificador del dispositivo, los dos no quedan con el mismo: cuando se encuentran, el de turno menor pasa a ser réplica y lo que registró queda en «registros pendientes de revisar». No se pierde nada, pero el coordinador tiene que revisarlo, así que antes de restaurar el sistema pregunta su turno a los dispositivos del centro que estén a su alcance.
+
 ### Recuperación del acceso de coordinador
 
 Otro caso es que el equipo funcione pero falte la persona: si el único coordinador no está disponible, nadie puede restaurar copias, crear usuarios ni preparar una réplica.
@@ -138,11 +142,15 @@ Cómo entran las personas al sistema y cómo se recupera el acceso de voluntario
 
 ### Garantías del protocolo
 
-El protocolo debe cumplir estas propiedades en cualquier combinación de fallos (apagados, cortes de red, restauraciones de copias en otra computadora y regresos en cualquier momento), y se comprobarán con pruebas que simulen esos fallos:
+El protocolo debe cumplir estas propiedades en cualquier combinación de fallos (apagados, cortes de red, restauraciones de copias en otra computadora y regresos en cualquier momento):
 
-1. En un mismo turno, como máximo un dispositivo acepta registros.
-2. Ningún registro confirmado se pierde.
-3. Cuando el servidor anterior vuelve y se reconecta, termina como réplica y con los mismos datos que el servidor.
+1. **Nunca hay dos dispositivos con el mismo turno**, así que en cada turno solo un dispositivo acepta registros.
+2. **Un registro confirmado no desaparece sin dejar rastro.** Está en el servidor actual o, si lo guardó un servidor anterior que no llegó a copiarlo, aparece en «registros pendientes de revisar» cuando ese equipo vuelve. Solo se pierde en dos casos, que se aceptan: al restaurar una copia de seguridad, se pierde lo registrado después de ella; y si un servidor que trabajaba «Sin réplica» no vuelve nunca, se pierde lo que no llegó a copiar.
+3. **Cuando el servidor anterior vuelve y se reconecta, termina como réplica**, con los mismos datos que el servidor, y lo que no llegó a copiar queda en «registros pendientes de revisar». Para eso los dos necesitan versiones compatibles del protocolo ([ADR-0005](0005-distribucion-y-actualizacion.md)).
+
+Estas garantías no impiden que, durante un rato, **dos dispositivos con turnos distintos acepten registros a la vez**. Pasa si el coordinador convierte la réplica en servidor mientras la computadora sigue encendida pero sin comunicarse con ella. Por eso el criterio 1 depende de que el coordinador compruebe que la computadora está apagada, y la garantía 3 recoge lo que se registró mientras tanto (ver *Riesgos y cómo mitigarlos*).
+
+Se comprobarán con pruebas que simulen esos fallos. Además, está previsto especificar el protocolo en TLA+ y comprobar estas garantías con su verificador de modelos, que recorre todas las combinaciones de fallos de un modelo pequeño ([arquitectura](../arquitectura.md#2-vista-de-procesos)).
 
 ### Orden de implementación
 
