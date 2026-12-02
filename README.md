@@ -1,6 +1,6 @@
 # GLI · Gestión Logística de Insumos
 
-**GLI** (Gestión Logística de Insumos) es un sistema de código abierto para registrar, coordinar y dar seguimiento público a los insumos que los centros de acopio reciben y distribuyen durante emergencias en Venezuela.
+**GLI** (Gestión Logística de Insumos) es un sistema de código abierto para que los centros de acopio registren, controlen y despachen los insumos que reciben y distribuyen durante emergencias en Venezuela. Funciona sin internet, en la red local de cada centro.
 
 Es un proyecto de la **ITVN** (Iniciativa Tecnológica Venezolana para la Nación).
 
@@ -12,23 +12,18 @@ Es un proyecto de la **ITVN** (Iniciativa Tecnológica Venezolana para la Nació
 
 Tras los terremotos del 24 de junio de 2026, que golpearon con especial fuerza al estado La Guaira, miles de ciudadanos, instituciones y organizaciones abrieron centros de acopio en todo el país. Pero cada uno llevó sus propias cuentas, y no existió una vista común de qué había en cada centro, qué necesitaba cada zona ni qué había llegado realmente a su destino.
 
-No existe una herramienta común que permita a los centros de acopio llevar sus cuentas, coordinarse entre sí y rendir cuentas ante quienes donan.
+No existe una herramienta común que permita a los centros de acopio llevar sus cuentas en orden y con los mismos datos. Es lo primero que hace falta para que puedan coordinarse entre sí y rendir cuentas ante quienes donan.
 
 ## La propuesta
 
-El sistema tiene tres componentes:
+GLI es el sistema de inventario de un centro de acopio, para sus voluntarios y coordinadores. Se desarrollará por etapas:
 
-| Componente | Función principal | Usuario |
-|---|---|---|
-| Sistema de inventario | Registro, clasificación y control de los insumos de cada centro de acopio. | Centros de acopio |
-| Sistema central | Unificación y publicación de la información de todos los centros: qué tiene cada uno, qué necesita y qué se ha entregado. | ITVN |
-| Sistema de seguimiento | Estado, ubicación y entrega de los insumos en tránsito. | Centros de acopio y conductores |
+1. **Inventario del centro** (fase inicial): recepción, clasificación, almacén, preparación y despacho de los insumos, con un seguimiento básico de los envíos: qué salió, hacia dónde y si llegó.
+2. **Seguimiento del transporte** (a mediano plazo, si la fase inicial funciona bien): conductor, vehículo, puntos de control del recorrido y costo aproximado.
 
-Se desarrollarán por etapas:
+**Lo que GLI no incluye.** Reunir la información de muchos centros en un sistema central es otro proyecto de la ITVN. GLI funciona por completo sin él y podrá exportar sus datos en un formato abierto y documentado, que cualquier otro sistema pueda leer.
 
-1. **Sistema de inventario para los centros de acopio**, con un seguimiento básico de los envíos.
-2. **Sistema central**, que unifica y publica la información.
-3. **Seguimiento del transporte**: conductor, vehículo, puntos de control del recorrido y costo aproximado.
+El [planteamiento de la Fase I](docs/planteamiento.md) describía tres componentes, incluido el sistema central. Desde entonces, ese componente se separó como proyecto propio.
 
 ## Documentos
 
@@ -59,15 +54,16 @@ El proyecto busca centros de acopio que quieran contar su experiencia, desarroll
 
 ## English summary
 
-**GLI** (*Gestión Logística de Insumos*, Supply Logistics Management) is an open-source system to record, coordinate and publicly track the supplies that collection centers (*centros de acopio*) receive and distribute during emergencies in Venezuela. It is a project of **ITVN** (*Iniciativa Tecnológica Venezolana para la Nación*, Venezuelan Technology Initiative for the Nation).
+**GLI** (*Gestión Logística de Insumos*, Supply Logistics Management) is an open-source system for collection centers (*centros de acopio*) to record, control and dispatch the supplies they receive and distribute during emergencies in Venezuela. It works without internet, on each center's local network. It is a project of **ITVN** (*Iniciativa Tecnológica Venezolana para la Nación*, Venezuelan Technology Initiative for the Nation).
 
 After the earthquakes of 24 June 2026, which hit the state of La Guaira especially hard, thousands of citizens, institutions and organizations opened collection centers across the country. Each one kept its own records, and there was no shared view of what each center had, what each area needed, or what actually reached its destination.
 
-The system has three components, developed in stages:
+GLI is the inventory system of a single collection center, developed in stages:
 
-1. **An inventory system for collection centers**, including basic shipment tracking.
-2. **A central system** that consolidates and publishes the information of all centers.
-3. **Transport tracking**: driver, vehicle, route checkpoints and approximate cost.
+1. **Center inventory** (initial phase): receiving, sorting, storage, packing and dispatch of supplies, with basic shipment tracking.
+2. **Transport tracking** (medium term, if the initial phase goes well): driver, vehicle, route checkpoints and approximate cost.
+
+Consolidating the information of many centers in a central system is a separate ITVN project. GLI works fully without it and will export its data in an open, documented format.
 
 The project is currently in Phase I (problem statement and proposal) and is starting its research phase. The inventory system must work without internet: each collection center installs it on a computer that acts as a local server, and volunteers connect to it from their phones' browsers over the local network. Existing systems such as [Boxtribute](https://github.com/boxwise/boxtribute) serve as a reference for the data model.
 
