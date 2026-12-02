@@ -5,7 +5,7 @@ Esta guía explica qué tipo de documento va en cada lugar y cómo se escribe, p
 ## Qué va en cada lugar
 
 ```
-sistema-logistico-emergencias/
+GLI/
 ├── README.md                  ← qué es el proyecto, en pocas líneas
 ├── CONTRIBUTING.md            ← cómo participar y cómo se trabaja
 ├── LICENSE

@@ -1,6 +1,6 @@
 # Cómo participar
 
-Gracias por tu interés en el sistema logístico para emergencias. Este documento explica cómo está organizado el proyecto, por dónde empezar y cómo se trabaja en él.
+Gracias por tu interés en GLI (Gestión Logística de Insumos). Este documento explica cómo está organizado el proyecto, por dónde empezar y cómo se trabaja en él.
 
 ## Estado del proyecto
 
@@ -13,7 +13,7 @@ El proyecto está en su **fase de investigación**. Todavía no hay código: el 
 - **Desarrolladores:** revisar y comentar las decisiones de arquitectura y, más adelante, construir el sistema.
 - **Cualquier persona:** señalar errores, dudas o partes poco claras de la documentación.
 
-Para cualquiera de ellas, abre un [*issue*](https://github.com/ITVN-VE/sistema-logistico-emergencias/issues) explicando quién eres y cómo te gustaría colaborar.
+Para cualquiera de ellas, abre un [*issue*](https://github.com/ITVN-VE/GLI/issues) explicando quién eres y cómo te gustaría colaborar.
 
 ## Por dónde empezar
 

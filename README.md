@@ -1,6 +1,6 @@
-# Sistema logístico para emergencias
+# GLI · Gestión Logística de Insumos
 
-Sistema de código abierto para registrar, coordinar y dar seguimiento público a los insumos que los centros de acopio reciben y distribuyen durante emergencias en Venezuela.
+**GLI** (Gestión Logística de Insumos) es un sistema de código abierto para registrar, coordinar y dar seguimiento público a los insumos que los centros de acopio reciben y distribuyen durante emergencias en Venezuela.
 
 Es un proyecto de la **ITVN** (Iniciativa Tecnológica Venezolana para la Nación).
 
@@ -59,7 +59,7 @@ El proyecto busca centros de acopio que quieran contar su experiencia, desarroll
 
 ## English summary
 
-An open-source system to record, coordinate and publicly track the supplies that collection centers (*centros de acopio*) receive and distribute during emergencies in Venezuela. It is a project of **ITVN** (*Iniciativa Tecnológica Venezolana para la Nación*, Venezuelan Technology Initiative for the Nation).
+**GLI** (*Gestión Logística de Insumos*, Supply Logistics Management) is an open-source system to record, coordinate and publicly track the supplies that collection centers (*centros de acopio*) receive and distribute during emergencies in Venezuela. It is a project of **ITVN** (*Iniciativa Tecnológica Venezolana para la Nación*, Venezuelan Technology Initiative for the Nation).
 
 After the earthquakes of 24 June 2026, which hit the state of La Guaira especially hard, thousands of citizens, institutions and organizations opened collection centers across the country. Each one kept its own records, and there was no shared view of what each center had, what each area needed, or what actually reached its destination.
 
