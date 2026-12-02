@@ -42,7 +42,7 @@ El sistema lleva el inventario de **un** centro de acopio: qué entra, qué hay,
 | Solicitud | Un pedido de insumos y su respuesta. | Pendiente |
 | Registro de cambios | La lista numerada de todo lo que cambió, que se copia a la réplica. | Propuesto en el [ADR-0002](adr/0002-continuidad-del-servidor-local.md) |
 
-**La clasificación de insumos** decide qué categorías, nombres y unidades usan todos los centros. Es lo que permitirá sumar el inventario de muchos centros en el sistema central, y es difícil de cambiar cuando ya hay datos. Se decidirá en su propio ADR, a partir de las entrevistas. Las categorías también cambiarán con el tiempo, así que la lista necesitará su propia versión (ver la [vista de desarrollo](#3-vista-de-desarrollo)).
+**La clasificación de insumos** decide qué categorías, nombres y unidades usan todos los centros. Es lo que permitirá comparar y sumar el inventario de muchos centros, en un sistema central o en cualquier otro que reciba sus datos, y es difícil de cambiar cuando ya hay datos. Se decidirá en su propio ADR, a partir de las entrevistas. Las categorías también cambiarán con el tiempo, así que la lista necesitará su propia versión (ver la [vista de desarrollo](#3-vista-de-desarrollo)).
 
 ## 2. Vista de procesos
 
@@ -62,7 +62,7 @@ Es la vista más delicada del sistema, porque los fallos son parte del funcionam
 
 | Mecanismo | Para qué sirve | Dónde |
 |---|---|---|
-| **Registro de cambios numerado** | Copiar a la réplica, en orden, todo lo que cambia. Más adelante, enviarlo al sistema central. | ADR-0002 |
+| **Registro de cambios numerado** | Copiar a la réplica, en orden, todo lo que cambia. Más adelante, también servirá para enviar los datos a un sistema central. | ADR-0002 |
 | **Turnos** | Que un servidor antiguo sepa que ya no lo es. Cada cambio de servidor o restauración sube el turno, y nunca hay dos dispositivos con el mismo. | ADR-0002 |
 | **Confirmación con la réplica** | No confirmar un registro hasta que la réplica lo tiene, salvo que la réplica no responda en unos 2 segundos («Sin réplica»). | ADR-0002, ADR-0004 |
 | **Cambio manual de servidor** | Una persona decide el cambio, porque solo una persona puede comprobar si la computadora está apagada o si solo falló el Wi-Fi. | ADR-0002 |
@@ -75,7 +75,7 @@ Es la vista más delicada del sistema, porque los fallos son parte del funcionam
 
 **Cómo se comprueba.** Con pruebas que simulan fallos (apagados, cortes de red, restauraciones y regresos en cualquier orden). Además, está previsto especificar el protocolo en **TLA+**, un lenguaje para describir sistemas concurrentes con precisión matemática, y comprobar las garantías con su verificador de modelos (TLC), que recorre todas las combinaciones de fallos de un modelo pequeño. Las pruebas muestran que un caso funciona; el modelo muestra que no hay ninguna combinación que rompa una garantía.
 
-**El sistema central es otro problema.** Corresponde a la segunda etapa. Dentro del centro hay un solo servidor a la vez; entre centros habrá muchos centros que se conectan de vez en cuando, envían su registro de cambios y nunca reciben órdenes del sistema central. Se diseñará en su propio ADR.
+**El sistema central es otro proyecto.** Dentro del centro hay un solo servidor a la vez; entre centros habrá muchos centros que se conectan de vez en cuando, envían su registro de cambios y nunca reciben órdenes del sistema central. A GLI le toca el formato con que exporta o envía sus datos, que se diseñará en su propio ADR. En los ADR, «segunda etapa» se refiere a esa conexión.
 
 ## 3. Vista de desarrollo
 
@@ -118,7 +118,7 @@ Cuando exista la clasificación de insumos, **la lista de categorías también n
 - **Si la computadora falla**, la réplica crea una red con el mismo nombre y la misma contraseña, y los teléfonos se reconectan solos.
 - **Protección de la conexión:** los navegadores usan HTTP dentro de un Wi-Fi con contraseña. La conexión entre el servidor y la réplica va cifrada, porque la réplica guarda el inventario completo y las claves de los usuarios.
 
-**Sin internet.** Nada de lo anterior necesita internet. Cuando haya conexión, la aplicación buscará actualizaciones y, en la segunda etapa, enviará los datos al sistema central.
+**Sin internet.** Nada de lo anterior necesita internet. Cuando haya conexión, la aplicación buscará actualizaciones y, si el centro lo decide, enviará sus datos a un sistema central.
 
 ## 5. Escenarios
 
@@ -149,7 +149,8 @@ Cada escenario recorre varias vistas. Sirven para comprobar que las decisiones e
 | Actualización durante un cambio de servidor (escenario 7) | Desarrollo, procesos | Ampliar el ADR-0005 |
 | Especificación en TLA+ del protocolo de la réplica | Procesos | Modelo con sus resultados enlazado desde el ADR-0002 |
 | Experiencia de uso: pantallas, tiempos y pruebas con voluntarios | Escenarios | Documentación propia, a partir de las entrevistas |
-| Sistema central | Todas | Segunda etapa |
+| Formato para exportar y enviar los datos del centro | Lógica | ADR propio, antes de conectar con un sistema central |
+| Seguimiento del transporte | Todas | A mediano plazo, si la fase inicial funciona bien |
 
 ## Referencias
 
