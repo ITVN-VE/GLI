@@ -20,6 +20,22 @@ Un sistema no se puede describir con un solo diagrama, porque cada pregunta pide
 
 Los documentos que detallan una vista van en una carpeta con su nombre, como [`logica/`](logica/flujo-de-insumos.md). Cada carpeta se crea cuando la vista tiene su primer documento ([cómo se documenta](guias/documentacion.md#una-carpeta-por-vista)).
 
+## Áreas críticas del diseño
+
+Las vistas dicen cómo se mira el sistema. Las áreas críticas dicen **dónde puede salir mal**: son los temas cuyas decisiones son difíciles de cambiar cuando ya hay datos y centros funcionando, y por eso merecen un análisis a fondo. Cada decisión de arquitectura pertenece a una o más de estas áreas.
+
+| Área | Qué la hace crítica | Dónde se trabaja |
+|---|---|---|
+| **1. Continuidad y concurrencia** | Que nada se pierda ni se duplique cuando algo falla: se apaga el servidor, la réplica toma el relevo, los teléfonos pierden la señal, se corta la luz o se llena el Wi-Fi. Todo en equipos viejos. | [Procesos](#2-vista-de-procesos), [física](#4-vista-física) · ADR-0001, 0002 y 0004 · TLA+ |
+| **2. Experiencia de uso** | Que un voluntario sin experiencia anote bien y rápido: de pie, con las manos ocupadas, con sol o ruido, y que aprenda en minutos. | [Escenarios](#5-escenarios) · ADR pendiente |
+| **3. Clasificación de insumos y modelo de datos** | Qué **es** un insumo: categorías, nombres, unidades, lotes y vencimientos. | [Lógica](#1-vista-lógica) · ADR pendiente · [modelo de datos](modelo-de-datos/README.md) |
+| **4. Flujo y reglas del inventario** | Qué le **pasa** a un insumo: estados, movimientos, conteos y correcciones. Aquí vive la rendición de cuentas: quién anotó qué, y una corrección es un movimiento nuevo, no una edición. | [Lógica](#1-vista-lógica) · ADR pendiente · [flujo de insumos](logica/flujo-de-insumos.md) |
+| **5. Distribución y actualización** | Cómo llega GLI a cada centro y cómo se actualiza sin internet y sin romper los datos que ya existen. | [Desarrollo](#3-vista-de-desarrollo) · ADR-0005 |
+| **6. Seguridad y protección de datos** | Quién puede ver y cambiar qué, el cifrado entre el servidor y la réplica, la privacidad de las personas atendidas y que el registro no se pueda falsificar. | Todas las vistas · ADR-0003 y 0004 |
+| **7. Interoperabilidad** | Cómo **salen** los datos del centro: un formato abierto y documentado, informes para donantes y organizaciones y, más adelante, la conexión con un sistema central sin depender de él. | [Lógica](#1-vista-lógica) · ADR pendiente |
+
+**Cómo se relacionan.** El núcleo son las áreas 3, 4 y 7: los datos nacen con una clasificación, cambian siguiendo reglas y salen en un formato abierto, así que una decisión en la 3, como las unidades, se nota en los conteos de la 4 y en lo que entienden otros sistemas en la 7. La 2 es por donde entra todo: si anotar es incómodo, los datos salen mal por bien diseñadas que estén la 3 y la 4. La 1 y la 5 sostienen el núcleo: la 1 cuida los datos mientras el sistema funciona y la 5 cuando cambia de versión, y se cruzan al actualizar durante un cambio de servidor ([escenario 7](#5-escenarios)). La 6 atraviesa a todas, porque cada una tiene su propia pregunta de seguridad.
+
 ## 1. Vista lógica
 
 *¿Qué hace el sistema y con qué conceptos trabaja?*
@@ -141,16 +157,16 @@ Cada escenario recorre varias vistas. Sirven para comprobar que las decisiones e
 
 ## Lo que falta
 
-| Tema | Vista | Cómo se resolverá |
-|---|---|---|
-| Clasificación de insumos | Lógica | ADR propio, a partir de las entrevistas |
-| Modelo de inventario: productos, ubicaciones, cajas y movimientos | Lógica | ADR y [modelo de datos](modelo-de-datos/README.md), cuando se confirme el flujo |
-| Tecnología de la aplicación | Desarrollo | ADR de tecnología, con prototipo |
-| Actualización durante un cambio de servidor (escenario 7) | Desarrollo, procesos | Ampliar el ADR-0005 |
-| Especificación en TLA+ del protocolo de la réplica | Procesos | Modelo con sus resultados enlazado desde el ADR-0002 |
-| Experiencia de uso: pantallas, tiempos y pruebas con voluntarios | Escenarios | Documentación propia, a partir de las entrevistas |
-| Formato para exportar y enviar los datos del centro | Lógica | ADR propio, antes de conectar con un sistema central |
-| Seguimiento del transporte | Todas | A mediano plazo, si la fase inicial funciona bien |
+| Tema | Área | Vista | Cómo se resolverá |
+|---|---|---|---|
+| Clasificación de insumos | 3 | Lógica | ADR propio, a partir de las entrevistas |
+| Modelo de inventario: productos, ubicaciones, cajas y movimientos | 3, 4 | Lógica | ADR y [modelo de datos](modelo-de-datos/README.md), cuando se confirme el flujo |
+| Tecnología de la aplicación | 5 | Desarrollo | ADR de tecnología, con prototipo |
+| Actualización durante un cambio de servidor (escenario 7) | 1, 5 | Desarrollo, procesos | Ampliar el ADR-0005 |
+| Especificación en TLA+ del protocolo de la réplica | 1 | Procesos | Modelo con sus resultados enlazado desde el ADR-0002 |
+| Experiencia de uso: pantallas, tiempos y pruebas con voluntarios | 2 | Escenarios | Documentación propia, a partir de las entrevistas |
+| Formato para exportar y enviar los datos del centro | 7 | Lógica | ADR propio, antes de conectar con un sistema central |
+| Seguimiento del transporte | Todas | Todas | A mediano plazo, si la fase inicial funciona bien |
 
 ## Referencias
 
