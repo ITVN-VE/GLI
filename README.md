@@ -40,7 +40,14 @@ El [planteamiento de la Fase I](docs/planteamiento.md) describía tres component
 
 El sistema de inventario debe funcionar sin internet: cada centro de acopio lo instala en una computadora, que funciona como servidor local, y los voluntarios se conectan a ella desde el navegador de sus teléfonos por la red local. Esta propuesta se explica en el [ADR-0001: Modelo de despliegue](docs/adr/0001-modelo-de-despliegue.md).
 
-Sistemas existentes como [Boxtribute](https://github.com/boxwise/boxtribute), desarrollado por Stichting Boxwise, se toman como referencia por su modelo de datos y su experiencia en ayuda humanitaria. La tecnología concreta se decidirá en un próximo ADR.
+GLI no parte de cero. Estos sistemas usados en ayuda humanitaria se toman como referencia:
+
+- **[Boxtribute](https://github.com/boxwise/boxtribute)**, de Stichting Boxwise (Apache-2.0). Inventario de donaciones en especie, nacido de voluntarios en el terreno. Referencia para el modelo de datos.
+- **[Sahana Eden](https://github.com/sahana/eden)**, de la Sahana Software Foundation (MIT). Gestión de emergencias. Referencia para los catálogos de insumos y las presentaciones de cada artículo.
+- **[Human Essentials](https://github.com/rubyforgood/human-essentials)**, de Ruby for Good (MIT). Inventario de bancos de artículos básicos. Referencia para un artículo base común a todos y para calcular las existencias a partir de los movimientos.
+- **[SUMA/LSS](https://www.paho.org/es/temas/respuesta-emergencias-salud-desastres/sistema-lss)**, de la Organización Panamericana de la Salud. Manejo de suministros humanitarios en América Latina y el Caribe. Sus 10 categorías y sus 3 prioridades son la base de la clasificación de insumos. No es de código abierto, y GLI no reproduce su lista de artículos.
+
+La tecnología concreta se decidirá en un próximo ADR.
 
 ## Cómo participar
 
@@ -65,6 +72,6 @@ GLI is the inventory system of a single collection center, developed in stages:
 
 Consolidating the information of many centers in a central system is a separate ITVN project. GLI works fully without it and will export its data in an open, documented format.
 
-The project is currently in Phase I (problem statement and proposal) and is starting its research phase. The inventory system must work without internet: each collection center installs it on a computer that acts as a local server, and volunteers connect to it from their phones' browsers over the local network. Existing systems such as [Boxtribute](https://github.com/boxwise/boxtribute) serve as a reference for the data model.
+The project is currently in Phase I (problem statement and proposal) and is starting its research phase. The inventory system must work without internet: each collection center installs it on a computer that acts as a local server, and volunteers connect to it from their phones' browsers over the local network. Existing humanitarian systems serve as a reference: [Boxtribute](https://github.com/boxwise/boxtribute) for the data model, [Sahana Eden](https://github.com/sahana/eden) and [Human Essentials](https://github.com/rubyforgood/human-essentials) for supply catalogs and inventory movements, and PAHO's [SUMA/LSS](https://www.paho.org/en/topics/health-emergencies-and-disaster-response/lss-system) for the top-level supply categories and priorities.
 
 Read the full document: [Problem statement and proposal](docs/proposal-en.md).
