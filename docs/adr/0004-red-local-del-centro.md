@@ -52,7 +52,7 @@ La laptop del servidor activa su punto de acceso Wi-Fi (en Windows, "Zona con co
 
 - **Ventajas:**
   - Basta con un equipo (cumple el criterio 1).
-  - La dirección del servidor es fija y conocida (en Windows, `192.168.137.1`), lo que simplifica el código QR de conexión.
+  - La dirección del servidor es fija y conocida (en Windows, `192.168.137.1`), lo que simplifica el código QR de conexión y permite que el servidor que toma el relevo use la misma (ver *Cuando falla la laptop*).
   - Los teléfonos siempre ven al servidor: no hay aislamiento de clientes que lo impida (ver opción B).
   - La laptop suele tener más batería que un teléfono.
 - **Inconvenientes:**
@@ -71,7 +71,7 @@ Un teléfono Android activa su punto de acceso y la laptop se conecta a él como
 - **Inconvenientes:**
   - **El centro pasa a depender de dos equipos**: si el teléfono se queda sin batería o su dueño se va, se cae la red.
   - **Algunos teléfonos aíslan a los dispositivos conectados entre sí** (aislamiento de clientes), y entonces los voluntarios no ven a la laptop. Hay que comprobarlo modelo por modelo.
-  - La dirección de la laptop la asigna el teléfono y puede cambiar.
+  - La dirección de la laptop la asigna el teléfono y puede cambiar, y entonces la página tiene que volver a encontrarla (ver *Cuando falla la laptop*).
   - Gasta mucha batería y datos del teléfono si tiene datos móviles activos.
 
 #### Comparación
@@ -164,7 +164,7 @@ La opción A es la más sencilla de montar y la más predecible, y su principal 
 - **Banda de 2,4 GHz.** Es más lenta que la de 5 GHz, pero llega más lejos y atraviesa mejor las paredes, y la velocidad sobra. La aplicación la recomienda por defecto.
 - **Dónde poner la laptop.** Al instalar, la aplicación da consejos: en el centro del local, en alto, lejos de estanterías metálicas, neveras y bidones de agua, y con las puertas abiertas.
 - **Dos códigos QR para conectarse.** La pantalla del servidor muestra uno para unirse al Wi-Fi, que la cámara de Android y de iOS reconoce sin instalar nada, y otro con la dirección del sistema.
-- **Si hay más voluntarios de los que admite la laptop**, se usa la opción B: un teléfono crea la red y la laptop se conecta a él. La aplicación avisa cuando se acerca al límite.
+- **Si hay más voluntarios de los que admite la laptop**, se usa la opción B: un teléfono crea la red y la laptop se conecta a él. La aplicación avisa cuando se acerca al límite. En ese caso, la laptop tiene que recibir siempre la misma dirección, lo que está por comprobar en el prototipo.
 - **Calidad de la conexión.** El servidor muestra qué dispositivos están conectados y con qué calidad, para que el coordinador vea hasta dónde llega la red.
 
 **Trabajar donde no llega la señal:**
@@ -178,7 +178,14 @@ La opción A es la más sencilla de montar y la más predecible, y su principal 
 **Cuando falla la laptop:**
 
 - **La réplica también crea la red.** Al convertirse en servidor, la réplica activa su punto de acceso con **el mismo nombre de red y la misma contraseña**, así que los teléfonos se reconectan solos.
-- Si la dirección del servidor cambia, los voluntarios escanean el nuevo código QR de dirección. Si la réplica es otra laptop con Windows, lo normal es que conserve la misma dirección.
+- **La página no depende de la dirección del servidor.** El navegador ata las cookies y los datos guardados en el teléfono a la dirección exacta del servidor, incluido el puerto. Si el servidor que toma el relevo aparece en otra dirección, para el navegador es otro sitio: no le enviaría una sesión guardada en una cookie, y una página abierta desde la dirección nueva no podría leer los registros pendientes de la anterior. Para que nada quede atrapado en la pestaña vieja:
+  - **La sesión viaja en un encabezado de cada petición**, no en una cookie ([ADR-0003](0003-usuarios-y-acceso.md)). La página la guarda en el teléfono y la envía ella misma, a cualquier dirección.
+  - **Cada servidor acepta peticiones de las páginas cargadas desde otro servidor del mismo centro** (CORS), y solo de esas. La lista de direcciones viaja en la configuración del centro.
+  - **La página conoce de antemano la dirección de relevo.** Al vincular la réplica, se activa una vez su punto de acceso para conocer su dirección, y el servidor se la pasa a los teléfonos. Si el servidor deja de responder, la pestaña prueba también la dirección de relevo y se queda con el servidor que responda con el turno más alto ([ADR-0002](0002-continuidad-del-servidor-local.md)). Así sigue trabajando, envía sus pendientes al servidor nuevo y nunca vuelve a hablar con uno antiguo.
+  - **Si la dirección de relevo no responde**, la pestaña pide escribir la dirección que muestra la pantalla del servidor nuevo. No puede escanear un código QR, porque la cámara del navegador exige HTTPS.
+- **Entre laptops, la dirección no cambia.** Windows usa siempre `192.168.137.1`, y en Linux la aplicación configura el punto de acceso con esa misma dirección (NetworkManager usa `10.42.0.1` si no se le indica otra). Si el centro solo usa laptops, el relevo no se nota en los teléfonos.
+- **En Android, la dirección del punto de acceso es al azar** desde Android 11, y no se puede fijar sin modificar el sistema. Según el código de Android, el equipo la conserva mientras no choque con otra red, lo que está por comprobar. Por eso una réplica Android depende de la dirección de relevo.
+- **Más adelante, entrar por un nombre.** Si los teléfonos abren el sistema con un nombre como `http://gli.local` (mDNS), la página queda atada al nombre y el servidor nuevo solo tiene que anunciarlo. Android solo resuelve estos nombres desde finales de 2021 (en la práctica, desde Android 12), así que sirve como complemento, no como base.
 
 **Protección:**
 
@@ -198,11 +205,13 @@ La opción A es la más sencilla de montar y la más predecible, y su principal 
   - **La cobertura es limitada**: en un local grande, parte del trabajo se hará fuera de alcance y se enviará después, así que el inventario del servidor puede ir unos minutos atrasado.
   - **El número de voluntarios conectados a la vez es limitado** por el punto de acceso de la laptop o del teléfono.
   - Con WPA2, quien conoce la contraseña del Wi-Fi podría leer el PIN de otro voluntario.
-  - Cuando cambia el servidor, puede que los voluntarios tengan que volver a escanear el código QR de dirección.
+  - **La página es más compleja**: guarda la sesión ella misma, prueba la dirección de relevo, compara turnos y, como último recurso, pide la dirección a mano.
+  - La sesión deja de estar en una cookie que el código de la página no puede leer ([ADR-0003](0003-usuarios-y-acceso.md), *Riesgos*).
 - **Riesgos y cómo mitigarlos:**
   - **Un voluntario cierra la pestaña con registros pendientes:** avisar antes de cerrar y guardar los pendientes para enviarlos en cuanto la página vuelva a abrirse con señal.
   - **Alguien de fuera del centro conoce la contraseña del Wi-Fi:** cambiarla. Las cuentas siguen exigiendo PIN o contraseña ([ADR-0003](0003-usuarios-y-acceso.md)).
   - **Windows no deja activar el punto de acceso sin internet:** usar la opción B o Linux, según lo que muestre el prototipo.
+  - **El servidor nuevo arranca en una dirección que los teléfonos no conocen**, por ejemplo porque la réplica Android cambió de dirección después de vincularse: al convertirse en servidor, la aplicación lo detecta y muestra su dirección en grande, para escribirla en los teléfonos.
   - **El teléfono que crea la red se queda sin batería** (opción B): elegir uno que pueda estar enchufado, y que el servidor avise cuando se pierde la conexión.
 
 ## Preguntas abiertas
@@ -223,6 +232,10 @@ Se resolverán en las entrevistas con centros de acopio y con un prototipo de re
 - ¿Qué teléfonos tienen **aislamiento de clientes** activado en su punto de acceso?
 - ¿Admiten WPA3 los puntos de acceso de Windows y los teléfonos más comunes entre los voluntarios?
 - En Android, ¿puede la aplicación crear el punto de acceso con el nombre y la contraseña del centro, o hay que hacerlo desde los ajustes? Esto importa si la réplica es un teléfono.
+- ¿Conservan Windows y Linux la dirección `192.168.137.1` al reiniciar y al volver a activar el punto de acceso? En Windows, ¿se puede fijar otra si hiciera falta?
+- En Android, ¿conserva el punto de acceso la misma dirección al desactivarlo y volver a activarlo, y al reiniciar el equipo? Si no, la dirección de relevo no sirve y siempre habría que escribirla a mano.
+- ¿Abren `http://gli.local` los navegadores de los teléfonos de los voluntarios? ¿Cuántos voluntarios tienen un Android anterior al 12?
+- Si un teléfono crea la red (opción B), ¿recibe la laptop siempre la misma dirección?
 - ¿Puede un teléfono Android estar conectado al Wi-Fi de la laptop y a la vez compartirlo, para hacer de repetidor? Algunos modelos lo permiten.
 
 ## Referencias
@@ -230,6 +243,10 @@ Se resolverán en las entrevistas con centros de acopio y con un prototipo de re
 - [ADR-0001: Modelo de despliegue](0001-modelo-de-despliegue.md), [ADR-0002: Continuidad del servidor local](0002-continuidad-del-servidor-local.md) y [ADR-0003: Usuarios y acceso](0003-usuarios-y-acceso.md).
 - [Microsoft, *Use your Windows PC as a mobile hotspot*](https://support.microsoft.com/en-us/windows/use-your-windows-pc-as-a-mobile-hotspot-c89b0fad-72d5-41e8-f7ea-406ad9036b85). Cómo activar el punto de acceso de Windows y elegir la banda.
 - [MDN, *Secure contexts*](https://developer.mozilla.org/en-US/docs/Web/Security/Secure_Contexts). Qué funciones del navegador exigen HTTPS.
+- [MDN, *Same-origin policy*](https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy). Por qué la sesión y los datos guardados en el navegador dependen de la dirección y el puerto del servidor.
+- [MDN, *Cross-Origin Resource Sharing (CORS)*](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS). Cómo un servidor acepta peticiones de una página cargada desde otra dirección.
+- [PostgreSQL, cadenas de conexión con varios servidores](https://www.postgresql.org/docs/current/libpq-connect.html#LIBPQ-MULTIPLE-HOSTS). El mismo patrón en otro contexto: el cliente conoce varias direcciones y se queda con la del servidor que acepta escrituras.
+- [Android, *DNS Resolver*](https://source.android.com/docs/core/ota/modular-system/dns-resolver). Desde noviembre de 2021, Android resuelve los nombres `.local` (mDNS).
 - [ZXing, formato de código QR para redes Wi-Fi](https://github.com/zxing/zxing/wiki/Barcode-Contents#wi-fi-network-config-android-ios-11). El formato que reconocen las cámaras de Android e iOS.
 - [Filippo Valsorda, *How Plex is doing HTTPS for all its users*](https://words.filippo.io/how-plex-is-doing-https-for-all-its-users/). Cómo Plex usa un dominio real para tener HTTPS en la red local (opción F).
 - Martin Kleppmann, *Designing Data-Intensive Applications*, capítulo 5. Réplica a partir de un registro de cambios y cómo se pone al día una réplica nueva.
