@@ -118,8 +118,16 @@ Es la única opción que funciona sin internet y a la vez permite saber quién h
   - **Coordinadores:** contraseña de al menos 15 caracteres, como recomienda NIST para contraseñas que son el único factor de acceso. Puede ser una frase fácil de recordar, como cuatro palabras seguidas. No se exigen mezclas de mayúsculas, números o símbolos, que NIST desaconseja, pero se rechazan las contraseñas más comunes.
   - Nunca se guardan tal cual: solo su resultado con **Argon2id**, el algoritmo que recomienda OWASP, con al menos sus parámetros mínimos.
 - **Bloqueo por intentos fallidos.** Tras 5 intentos fallidos seguidos, la cuenta se bloquea unos minutos, cada vez más tiempo si se repite, y se avisa a los coordinadores. Con esto, adivinar un PIN de 6 cifras probando al azar llevaría años.
-- **Sesiones.** Al entrar, el servidor abre una sesión para que la persona no tenga que escribir el PIN en cada pantalla. La sesión se cierra tras un tiempo sin uso, para que un teléfono prestado o abandonado no quede abierto. Un coordinador puede cerrar las sesiones de cualquier usuario.
+- **Sesiones.** Al entrar, el servidor abre una sesión para que la persona no tenga que escribir el PIN en cada pantalla. Una sesión **no se cierra por no usarse**: dentro del centro, alguien puede pasar horas sin anotar nada, por ejemplo descargando un camión. Se cierra en cualquiera de estos casos:
+  - **Tras 3 horas fuera del Wi-Fi del centro.** El servidor crea la red ([ADR-0004](0004-red-local-del-centro.md)), así que sabe qué teléfonos están conectados a ella aunque tengan la pantalla apagada; al entrar, anota qué dispositivo de la red corresponde a cada sesión. No basta con mirar la página: con la pantalla apagada, el navegador la congela y deja de dar señales aunque el teléfono siga en el centro. Las horas solo cuentan mientras hay un servidor encendido, y cuando un dispositivo pasa a ser servidor (cambia el turno del [ADR-0002](0002-continuidad-del-servidor-local.md)), el conteo vuelve a empezar para todos.
+  - **Al cumplir una jornada de 12 horas**, aunque se esté usando, para que un teléfono prestado o abandonado dentro del centro no quede abierto indefinidamente.
+  - **Cuando un coordinador la cierra.** Puede cerrar las sesiones de cualquier usuario.
+- **La sesión viaja en un encabezado de cada petición**, no en una cookie. La página guarda el identificador de la sesión en el teléfono y lo envía ella misma. Así la sesión sigue sirviendo aunque el servidor que toma el relevo tenga otra dirección, porque el navegador solo envía las cookies a la dirección que las creó ([ADR-0004](0004-red-local-del-centro.md)). El coste es que el código de la página puede leer el identificador (ver *Riesgos*).
+- **Las sesiones se copian a la réplica.** Si la réplica pasa a ser servidor, las personas siguen trabajando sin volver a entrar. Viajan por el registro de cambios del [ADR-0002](0002-continuidad-del-servidor-local.md) solo al abrirse y al cerrarse, no en cada contacto. El servidor y la réplica guardan solo una huella (*hash*) del identificador de cada sesión, para que quien se lleve uno de los dos equipos no pueda usar las sesiones abiertas.
 - **Desactivar, no borrar.** Cuando alguien deja el centro, un coordinador desactiva su cuenta: no puede volver a entrar y sus sesiones se cierran, pero sus acciones pasadas siguen atribuidas a su nombre.
+- **Los registros pendientes no se descartan al cerrarse la sesión.** Cada registro «Pendiente de enviar» ([ADR-0004](0004-red-local-del-centro.md)) guarda quién lo hizo. Si al volver la señal la sesión ya está cerrada:
+  - la misma persona entra otra vez con su PIN y se envían como siempre;
+  - si su cuenta está desactivada, un coordinador entra en ese teléfono y los envía. Se aceptan, cuentan en el inventario y quedan atribuidos a quien los hizo, pero **se marcan para revisar**, porque ya no hay una sesión válida que responda por ellos.
 - **Registro de acciones.** Cada cambio en el inventario guarda quién lo hizo, usando el registro de cambios del ADR-0002. Nadie, ni siquiera un coordinador, puede borrar ese registro.
 - **Datos personales mínimos.** De cada persona se guardan su nombre completo, su teléfono y, si quiere, su correo. No se piden la fecha de nacimiento, la cédula ni otros datos que el sistema no necesita ([modelo de datos](../modelo-de-datos/centro-y-usuarios.md)).
 
@@ -152,7 +160,9 @@ En el último caso no se pierde el inventario y los voluntarios pueden seguir tr
 - **Riesgos y cómo mitigarlos:**
   - **Alguien en el Wi-Fi del centro captura un PIN**, porque sin HTTPS viaja sin cifrar: usar un Wi-Fi con contraseña, como propone el [ADR-0004](0004-red-local-del-centro.md).
   - **Roban o se pierde la computadora del servidor:** las claves no se pueden leer porque solo se guarda su resultado con Argon2id. Para proteger el resto de los datos, recomendar el cifrado de disco del sistema operativo y estudiar el cifrado de la base de datos en el ADR de tecnología.
-  - **Un voluntario usa la cuenta de otro**, por ejemplo con un teléfono prestado y la sesión abierta: cerrar las sesiones tras un tiempo sin uso y explicar al dar de alta que cada cuenta es personal.
+  - **Un voluntario usa la cuenta de otro**, por ejemplo con un teléfono prestado y la sesión abierta: cerrar las sesiones al cumplir una jornada, permitir que un coordinador las cierre y explicar al dar de alta que cada cuenta es personal y que el teléfono debe tener bloqueo de pantalla.
+  - **Alguien logra que la página ejecute código ajeno y lee el identificador de una sesión**, que ya no está en una cookie protegida: la página no carga ningún código de terceros y usa una política de seguridad de contenido (CSP) estricta, que el navegador hace cumplir. Si aun así se roba, la sesión deja de servir al cumplir la jornada o cuando un coordinador la cierra.
+  - **Un teléfono se desconecta del Wi-Fi al dormirse** y su sesión se cierra aunque el voluntario siga en el centro: el margen de 3 horas lo cubre en la mayoría de los casos, y en el peor, la persona vuelve a escribir su PIN sin perder sus registros pendientes.
   - **Un coordinador abusa de su rol:** todas sus acciones quedan registradas y no puede borrarlas; con dos coordinadores, cada uno ve lo que hace el otro.
   - **Se pierde la hoja de recuperación o alguien la usa sin permiso:** se mitiga como indica el [ADR-0002](0002-continuidad-del-servidor-local.md).
 
@@ -163,7 +173,9 @@ Se resolverán en las entrevistas con centros de acopio y con prototipos:
 - ¿Cuántos voluntarios **no tienen teléfono propio** o no quieren dar su número? Sirve para saber a cuántas personas afecta que sea obligatorio.
 - ¿Los voluntarios **comparten teléfonos**? ¿Con qué frecuencia?
 - ¿Recuerdan sin problema un **PIN de 6 cifras**?
-- ¿Cuánto tiempo sin uso debe pasar para **cerrar la sesión**?
+- ¿Los teléfonos **siguen conectados al Wi-Fi con la pantalla apagada**? ¿Se puede reconocer cada teléfono en la red aunque cambie su dirección? Se comprobará en el prototipo, en Android y en iPhone.
+- ¿Las **3 horas fuera del Wi-Fi** y la **jornada de 12 horas** se ajustan a los turnos reales de los centros?
+- Si el Wi-Fi lo crea un **router aparte** y no el servidor, ¿cómo sabe el servidor qué teléfonos siguen conectados?
 - ¿Hace falta algún rol más, por ejemplo uno de **solo consulta** para una organización aliada?
 - ¿Conviene que las cuentas de voluntarios temporales **caduquen solas** después de una fecha?
 - ¿Qué acciones debe poder hacer un voluntario y cuáles solo un coordinador?
@@ -173,5 +185,6 @@ Se resolverán en las entrevistas con centros de acopio y con prototipos:
 - [ADR-0001: Modelo de despliegue](0001-modelo-de-despliegue.md) y [ADR-0002: Continuidad del servidor local](0002-continuidad-del-servidor-local.md).
 - [Modelo de datos: centro y usuarios](../modelo-de-datos/centro-y-usuarios.md). Tabla de usuarios.
 - [NIST SP 800-63B, *Digital Identity Guidelines: Authentication*](https://pages.nist.gov/800-63-4/sp800-63b.html). Guía de referencia sobre contraseñas: longitud mínima, reglas de composición y bloqueo de intentos.
+- [MDN, *Content Security Policy (CSP)*](https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP). Cómo limitar el código que puede ejecutar una página.
 - [OWASP, *Password Storage Cheat Sheet*](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html). Recomienda Argon2id y sus parámetros mínimos.
 - [Boxtribute](https://github.com/boxwise/boxtribute). Usa Auth0, un proveedor de identidad externo (opción B).
