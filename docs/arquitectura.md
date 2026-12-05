@@ -82,6 +82,7 @@ Es la vista más delicada del sistema, porque los fallos son parte del funcionam
 | **Turnos** | Que un servidor antiguo sepa que ya no lo es. Cada cambio de servidor o restauración sube el turno, y nunca hay dos dispositivos con el mismo. | ADR-0002 |
 | **Confirmación con la réplica** | No confirmar un registro hasta que la réplica lo tiene, salvo que la réplica no responda en unos 2 segundos («Sin réplica»). | ADR-0002, ADR-0004 |
 | **Cambio manual de servidor** | Una persona decide el cambio, porque solo una persona puede comprobar si la computadora está apagada o si solo falló el Wi-Fi. | ADR-0002 |
+| **Cambio planificado** | Si el fallo se ve venir, como una batería que se acaba, el servidor avisa, los teléfonos envían sus pendientes y la réplica termina de copiar antes del cambio, así que no queda nada por revisar. | ADR-0002, ADR-0004 |
 | **Registros pendientes de revisar** | Lo que registró un servidor antiguo sin llegar a copiarlo no se descarta: lo revisa el coordinador. | ADR-0002 |
 | **Identificador único por registro** | Si un registro llega dos veces, el servidor no lo duplica. | ADR-0004 |
 | **Dos horas por registro** | La del teléfono y la del servidor, porque el reloj del teléfono puede estar mal. | ADR-0004 |

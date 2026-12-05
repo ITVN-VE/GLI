@@ -177,14 +177,17 @@ La opción A es la más sencilla de montar y la más predecible, y su principal 
 
 **Cuando falla la laptop:**
 
+- **Si el fallo se ve venir, el cambio es planificado** ([ADR-0002](0002-continuidad-del-servidor-local.md)): cuando la batería de la laptop baja, el servidor avisa, los teléfonos envían sus pendientes antes del cambio y reciben en el aviso la dirección del servidor nuevo. Lo que sigue hace falta sobre todo para el relevo por fallo, cuando no hay aviso.
 - **La réplica también crea la red.** Al convertirse en servidor, la réplica activa su punto de acceso con **el mismo nombre de red y la misma contraseña**, así que los teléfonos se reconectan solos.
+  - **Si la réplica es una laptop**, lo hace la aplicación.
+  - **Si la réplica es Android, lo hace el coordinador.** Android solo deja a las aplicaciones del sistema crear un punto de acceso con un nombre y una contraseña elegidos, o encenderlo y apagarlo. Por eso, al vincular la réplica, el coordinador configura una vez el punto de acceso en los ajustes con el nombre y la contraseña del centro, guiado paso a paso por la aplicación, y lo practica. Al tomar el relevo, solo tiene que encenderlo desde los ajustes rápidos.
 - **La página no depende de la dirección del servidor.** El navegador ata las cookies y los datos guardados en el teléfono a la dirección exacta del servidor, incluido el puerto. Si el servidor que toma el relevo aparece en otra dirección, para el navegador es otro sitio: no le enviaría una sesión guardada en una cookie, y una página abierta desde la dirección nueva no podría leer los registros pendientes de la anterior. Para que nada quede atrapado en la pestaña vieja:
   - **La sesión viaja en un encabezado de cada petición**, no en una cookie ([ADR-0003](0003-usuarios-y-acceso.md)). La página la guarda en el teléfono y la envía ella misma, a cualquier dirección.
   - **Cada servidor acepta peticiones de las páginas cargadas desde otro servidor del mismo centro** (CORS), y solo de esas. La lista de direcciones viaja en la configuración del centro.
   - **La página conoce de antemano la dirección de relevo.** Al vincular la réplica, se activa una vez su punto de acceso para conocer su dirección, y el servidor se la pasa a los teléfonos. Si el servidor deja de responder, la pestaña prueba también la dirección de relevo y se queda con el servidor que responda con el turno más alto ([ADR-0002](0002-continuidad-del-servidor-local.md)). Así sigue trabajando, envía sus pendientes al servidor nuevo y nunca vuelve a hablar con uno antiguo.
   - **Si la dirección de relevo no responde**, la pestaña pide escribir la dirección que muestra la pantalla del servidor nuevo. No puede escanear un código QR, porque la cámara del navegador exige HTTPS.
 - **Entre laptops, la dirección no cambia.** Windows usa siempre `192.168.137.1`, y en Linux la aplicación configura el punto de acceso con esa misma dirección (NetworkManager usa `10.42.0.1` si no se le indica otra). Si el centro solo usa laptops, el relevo no se nota en los teléfonos.
-- **En Android, la dirección del punto de acceso es al azar** desde Android 11, y no se puede fijar sin modificar el sistema. Según el código de Android, el equipo la conserva mientras no choque con otra red, lo que está por comprobar. Por eso una réplica Android depende de la dirección de relevo.
+- **En Android, la dirección del punto de acceso es al azar** desde Android 11, y no se puede fijar: la función que lo permite es exclusiva del sistema, y los métodos conocidos exigen modificar el teléfono (*root*), algo que no se le puede pedir a un centro. Según el código de Android, el equipo conserva su dirección mientras no choque con otra red, lo que está por comprobar. Por eso una réplica Android depende del cambio planificado y de la dirección de relevo.
 - **Más adelante, entrar por un nombre.** Si los teléfonos abren el sistema con un nombre como `http://gli.local` (mDNS), la página queda atada al nombre y el servidor nuevo solo tiene que anunciarlo. Android solo resuelve estos nombres desde finales de 2021 (en la práctica, desde Android 12), así que sirve como complemento, no como base.
 
 **Protección:**
@@ -211,6 +214,7 @@ La opción A es la más sencilla de montar y la más predecible, y su principal 
   - **Un voluntario cierra la pestaña con registros pendientes:** avisar antes de cerrar y guardar los pendientes para enviarlos en cuanto la página vuelva a abrirse con señal.
   - **Alguien de fuera del centro conoce la contraseña del Wi-Fi:** cambiarla. Las cuentas siguen exigiendo PIN o contraseña ([ADR-0003](0003-usuarios-y-acceso.md)).
   - **Windows no deja activar el punto de acceso sin internet:** usar la opción B o Linux, según lo que muestre el prototipo.
+  - **El coordinador no sabe encender el punto de acceso de la réplica Android al tomar el relevo:** la aplicación lo guía con capturas según la marca del equipo, y se practica al vincular la réplica.
   - **El servidor nuevo arranca en una dirección que los teléfonos no conocen**, por ejemplo porque la réplica Android cambió de dirección después de vincularse: al convertirse en servidor, la aplicación lo detecta y muestra su dirección en grande, para escribirla en los teléfonos.
   - **El teléfono que crea la red se queda sin batería** (opción B): elegir uno que pueda estar enchufado, y que el servidor avise cuando se pierde la conexión.
 
@@ -231,7 +235,7 @@ Se resolverán en las entrevistas con centros de acopio y con un prototipo de re
 - ¿Cuántos dispositivos admite de verdad cada sistema y cada teléfono?
 - ¿Qué teléfonos tienen **aislamiento de clientes** activado en su punto de acceso?
 - ¿Admiten WPA3 los puntos de acceso de Windows y los teléfonos más comunes entre los voluntarios?
-- En Android, ¿puede la aplicación crear el punto de acceso con el nombre y la contraseña del centro, o hay que hacerlo desde los ajustes? Esto importa si la réplica es un teléfono.
+- ¿Qué tablets y teléfonos Android ofrecen punto de acceso sin tarjeta SIM ni datos móviles? Algunas tablets que solo tienen Wi-Fi no lo traen.
 - ¿Conservan Windows y Linux la dirección `192.168.137.1` al reiniciar y al volver a activar el punto de acceso? En Windows, ¿se puede fijar otra si hiciera falta?
 - En Android, ¿conserva el punto de acceso la misma dirección al desactivarlo y volver a activarlo, y al reiniciar el equipo? Si no, la dirección de relevo no sirve y siempre habría que escribirla a mano.
 - ¿Abren `http://gli.local` los navegadores de los teléfonos de los voluntarios? ¿Cuántos voluntarios tienen un Android anterior al 12?
@@ -245,6 +249,8 @@ Se resolverán en las entrevistas con centros de acopio y con un prototipo de re
 - [MDN, *Secure contexts*](https://developer.mozilla.org/en-US/docs/Web/Security/Secure_Contexts). Qué funciones del navegador exigen HTTPS.
 - [MDN, *Same-origin policy*](https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy). Por qué la sesión y los datos guardados en el navegador dependen de la dirección y el puerto del servidor.
 - [MDN, *Cross-Origin Resource Sharing (CORS)*](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS). Cómo un servidor acepta peticiones de una página cargada desde otra dirección.
+- [Android, *Wi-Fi hotspot (Soft AP)*](https://source.android.com/docs/core/connect/wifi-softap). Las funciones para configurar y encender el punto de acceso están reservadas al sistema.
+- [VPNHotspot, *Set static IP addresses (Android 11+)*](https://github.com/Mygod/VPNHotspot/issues/193). Por qué una aplicación normal no puede fijar la dirección del punto de acceso.
 - [PostgreSQL, cadenas de conexión con varios servidores](https://www.postgresql.org/docs/current/libpq-connect.html#LIBPQ-MULTIPLE-HOSTS). El mismo patrón en otro contexto: el cliente conoce varias direcciones y se queda con la del servidor que acepta escrituras.
 - [Android, *DNS Resolver*](https://source.android.com/docs/core/ota/modular-system/dns-resolver). Desde noviembre de 2021, Android resuelve los nombres `.local` (mDNS).
 - [ZXing, formato de código QR para redes Wi-Fi](https://github.com/zxing/zxing/wiki/Barcode-Contents#wi-fi-network-config-android-ios-11). El formato que reconocen las cámaras de Android e iOS.
