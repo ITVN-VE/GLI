@@ -107,7 +107,15 @@ Es la única opción que permite recuperarse en minutos sin arriesgar que el inv
   - Los clientes y la réplica solo aceptan órdenes del servidor con el turno más alto que conocen.
   - Un servidor que descubre un turno mayor que el suyo deja de aceptar registros y pasa a ser réplica.
 - **Confirmación de registros.** Mientras la réplica está conectada, el servidor solo confirma un registro al voluntario cuando la réplica ya lo tiene. Si la réplica se desconecta o no responde en un tiempo máximo (por ejemplo, 2 segundos), el servidor confirma igual, sigue funcionando solo y muestra un aviso de **«Sin réplica»**. Así una réplica con poca señal nunca frena a los voluntarios ([ADR-0004](0004-red-local-del-centro.md)).
-- **Cambio de servidor.** Solo un usuario con rol de coordinador puede convertir la réplica en servidor. Antes de hacerlo, el sistema le pide que confirme que la computadora está apagada o inaccesible.
+- **Cambio de servidor.** Solo un usuario con rol de coordinador puede convertir la réplica en servidor. Hay dos caminos, según si el fallo se ve venir o no:
+  - **Cambio planificado**, cuando el fallo se ve venir: la batería de la computadora se está acabando o hay que apagarla. El servidor avisa al coordinador cuando su batería baja del 20 % («Batería baja: prepara el cambio de servidor»). El coordinador toca «Cambiar de servidor» y:
+    1. El servidor avisa a todos los teléfonos que va a cambiar, y cada teléfono envía sus registros pendientes ([ADR-0004](0004-red-local-del-centro.md)).
+    2. El servidor espera a que la réplica tenga todo el registro de cambios. Después deja de aceptar registros: los que se hagan en esos segundos quedan pendientes en los teléfonos y se envían al servidor nuevo.
+    3. El servidor anuncia a los teléfonos el turno del servidor nuevo y, si la conoce, su dirección. Después pasa a ser réplica mientras le dure la batería.
+    4. La réplica se convierte en servidor y crea la red.
+
+    Como antes del cambio no queda nada sin copiar, no aparecen «registros pendientes de revisar». Y como los teléfonos ya enviaron lo suyo, un cambio de dirección no hace perder nada: en el peor caso, los voluntarios escanean el código QR nuevo y vuelven a entrar con su PIN.
+  - **Relevo por fallo**, cuando el servidor deja de funcionar sin aviso: se cae, se corta la luz y no tiene batería, o se daña. Antes de convertir la réplica en servidor, el sistema le pide al coordinador que confirme que la computadora está apagada o inaccesible.
 - **Regreso del servidor anterior.** Cuando la computadora vuelve, ve que hay un turno mayor y pasa a ser réplica. Si tenía registros que no llegó a copiar, no se descartan: se muestran al coordinador como **«registros pendientes de revisar»** para que decida si se incorporan.
 - **Descubrimiento.** El servidor se anuncia en la red local para que los clientes lo encuentren solos. Además muestra un código QR con su dirección.
 
@@ -155,7 +163,7 @@ Se comprobarán con pruebas que simulen esos fallos. Además, está previsto esp
 ### Orden de implementación
 
 - **Primero:** un solo servidor por centro, con los datos en un solo archivo, copias automáticas al pendrive, modo de conteo inicial y hoja de recuperación. El registro de cambios ya se diseña **con números de entrada y turnos**, para que la réplica pueda añadirse sin rehacer la base.
-- **Después:** la réplica con cambio manual.
+- **Después:** la réplica, con el cambio planificado y el relevo por fallo, los dos iniciados por un coordinador.
 - **Más adelante, si la experiencia lo justifica:** que el servidor reparta copias cifradas entre los teléfonos de los voluntarios. Los voluntarios no podrían leerlas, pero el coordinador podría restaurarlas en otra computadora con su clave. Así los datos quedarían repartidos en el centro aunque no haya réplica.
 
 ### Cuando exista el sistema central
@@ -180,6 +188,7 @@ El sistema central corresponde a la segunda etapa del proyecto y no forma parte 
   - Cada registro tarda un poco más en confirmarse mientras haya réplica.
 - **Riesgos y cómo mitigarlos:**
   - **El coordinador convierte la réplica en servidor aunque la computadora sigue funcionando** (por ejemplo, porque solo falló el Wi-Fi): el turno nuevo hace que la computadora deje de aceptar registros en cuanto lo descubre, y lo que registró mientras tanto pasa a «pendientes de revisar». La pantalla de confirmación debe explicar este riesgo con claridad.
+  - **La batería se agota antes de terminar el cambio planificado:** el aviso del 20 % deja margen, y si aun así no alcanza, se sigue como un relevo por fallo, que no pierde los registros confirmados.
   - **El sistema operativo cierra la aplicación en la tablet** para ahorrar batería: mantenerla activa con una notificación fija, como hace Open mSupply en Android.
   - **Se pierde o roban la tablet con la copia completa:** cifrar los datos de la réplica, protegerla con PIN y permitir que el coordinador la revoque desde el servidor.
   - **Nadie configura la réplica:** que el servidor recuerde a menudo que no hay réplica ni copia de seguridad reciente.
