@@ -11,7 +11,6 @@ GLI/
 ├── LICENSE
 └── docs/
     ├── planteamiento.md       ← el problema, los objetivos y el alcance
-    ├── proposal-en.md         ← traducción al inglés del planteamiento
     ├── arquitectura.md        ← cómo está hecho el sistema: índice de las cinco vistas
     ├── logica/                ← vista lógica: qué hace el sistema y con qué conceptos
     │   └── flujo-de-insumos.md  ← cómo se mueve un insumo en un centro de acopio
@@ -24,9 +23,10 @@ GLI/
     │   ├── esquema.dbml       ← definición exacta de las tablas
     │   └── centro-y-usuarios.md
     ├── diagramas/             ← imágenes de todos los documentos
-    └── guias/                 ← cómo se trabaja en el proyecto
-        ├── documentacion.md   ← esta guía
-        └── adr.md             ← cómo escribir un ADR
+    ├── guias/                 ← cómo se trabaja en el proyecto
+    │   ├── documentacion.md   ← esta guía
+    │   └── adr.md             ← cómo escribir un ADR
+    └── en/                    ← traducciones al inglés, con su índice y glosario
 ```
 
 | Tipo de documento | Dónde | Para qué | Cuándo se actualiza |
@@ -39,6 +39,7 @@ GLI/
 | **Decisiones de arquitectura (ADR)** | `docs/adr/` | Dejar por escrito por qué el sistema está hecho como está. | Una por cada decisión importante. |
 | **Modelo de datos** | `docs/modelo-de-datos/` | Describir qué información guarda el sistema, en qué tablas y con qué campos. Un esquema en DBML y un documento que explica cada parte del modelo. | Cada vez que se diseña o cambia una tabla. |
 | **Guías** | `docs/guias/` | Explicar normas y procedimientos del proyecto. | Cuando cambia la norma. |
+| **Traducciones al inglés** | `docs/en/` | Que organizaciones y colaboradores que no leen español entiendan el proyecto. Solo los documentos principales, con un glosario común. | Cuando cambia el original: en el mismo *pull request* si se puede o, si no, con un *issue* para no olvidarlo. |
 | **Tareas, errores e ideas** | *Issues* de GitHub | Saber qué hay que hacer, quién lo hace y en qué estado está. | Continuamente. |
 | **Discusión de cada cambio** | *Pull requests* de GitHub | Revisar cada cambio antes de incorporarlo. | En cada cambio. |
 
@@ -67,6 +68,7 @@ Los documentos que detallan la arquitectura se agrupan según la vista de [arqui
 ## Estilo de redacción
 
 - **Idioma.** Los documentos se escriben en español. El código y los nombres del modelo de datos (tablas, campos y valores) van en inglés, como se explica en las [convenciones del modelo de datos](../modelo-de-datos/README.md#convenciones). Las contribuciones a proyectos de terceros siguen el idioma y las normas de ese proyecto.
+- **Traducciones.** Los documentos principales tienen una traducción al inglés en [`docs/en/`](../en/README.md). El original en español es la referencia: si los dos no coinciden, manda el español. Cada traducción indica arriba la fecha en que se sincronizó con su original, y usa los términos del [glosario](../en/README.md#glossary). Los ADR se traducen cuando pasan a *Aceptado*, porque mientras están propuestos cambian a menudo.
 - **Claro y directo.** Frases cortas, una idea por párrafo. El lector debe entender el documento sin haber participado en la discusión.
 - **Pensado para cualquiera.** Parte de la documentación la leerán coordinadores de centros de acopio y organizaciones, no solo desarrolladores. Si se usa un término técnico, se explica la primera vez.
 - **Siglas.** La primera vez que aparece una sigla se escribe completa: "ADR (*Architecture Decision Record*, registro de decisión de arquitectura)".

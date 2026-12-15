@@ -4,7 +4,7 @@
 
 *Iniciativa Tecnológica Venezolana para la Nación (ITVN) · Valencia, Carabobo, Venezuela*
 
-*This is the English translation of the original Spanish document ([planteamiento.md](planteamiento.md)). Throughout the text, **collection center** translates the Spanish **centro de acopio**: a place, usually set up by volunteers, where donated supplies are received, sorted and stored before being sent to the affected areas. ITVN stands for **Iniciativa Tecnológica Venezolana para la Nación** (Venezuelan Technology Initiative for the Nation).*
+*This is the English translation of the original Spanish document ([planteamiento.md](../planteamiento.md)). Throughout the text, **collection center** translates the Spanish **centro de acopio**: a place, usually set up by volunteers, where donated supplies are received, sorted and stored before being sent to the affected areas. ITVN stands for **Iniciativa Tecnológica Venezolana para la Nación** (Venezuelan Technology Initiative for the Nation).*
 
 ## 1. Context
 
