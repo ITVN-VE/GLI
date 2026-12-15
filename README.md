@@ -29,7 +29,7 @@ El [planteamiento de la Fase I](docs/planteamiento.md) describía tres component
 
 | Pregunta | Documento |
 |---|---|
-| ¿Qué problema resuelve el proyecto? | [Planteamiento del problema y propuesta](docs/planteamiento.md) · [English](docs/proposal-en.md) |
+| ¿Qué problema resuelve el proyecto? | [Planteamiento del problema y propuesta](docs/planteamiento.md) · [English](docs/en/proposal.md) |
 | ¿Cómo funciona un centro de acopio? | [Flujo de insumos](docs/logica/flujo-de-insumos.md) |
 | ¿Cómo está hecho el sistema? | [Arquitectura](docs/arquitectura.md) |
 | ¿Por qué está hecho así? | [Decisiones de arquitectura (ADR)](docs/adr/README.md) |
@@ -74,4 +74,4 @@ Consolidating the information of many centers in a central system is a separate 
 
 The project is currently in Phase I (problem statement and proposal) and is starting its research phase. The inventory system must work without internet: each collection center installs it on a computer that acts as a local server, and volunteers connect to it from their phones' browsers over the local network. Existing humanitarian systems serve as a reference: [Boxtribute](https://github.com/boxwise/boxtribute) for the data model, [Sahana Eden](https://github.com/sahana/eden) and [Human Essentials](https://github.com/rubyforgood/human-essentials) for supply catalogs and inventory movements, and PAHO's [SUMA/LSS](https://www.paho.org/en/topics/health-emergencies-and-disaster-response/lss-system) for the top-level supply categories and priorities.
 
-Read the full document: [Problem statement and proposal](docs/proposal-en.md).
+Read the full document: [Problem statement and proposal](docs/en/proposal.md). The [English documentation](docs/en/README.md) also covers the architecture, the supply flow and the data model.
