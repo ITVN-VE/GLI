@@ -8,7 +8,7 @@ It is the basis of the inventory system. Each action in the flow will be a **mov
 
 > **The flow is a hypothesis.** It is built from the first interviews with volunteers from collection centers and from the study of other humanitarian logistics systems, such as Sahana Eden and Boxtribute. Each interview confirms, corrects or extends it. If an interview contradicts the diagram, the diagram changes.
 
-![Flow of a supply in the collection center: it comes in from the donor, is checked, stored, reserved for a request, packed and sent out to a destination; what cannot be used becomes unsuitable goods and is passed on to another organization (labels in Spanish)](../diagramas/flujo-de-insumos.png)
+![Flow of a supply in the collection center: it comes in from the donor, is checked, stored, reserved for a request, packed and sent out to a destination; what cannot be used becomes unsuitable goods and is passed on to another organization](../diagramas/en/flujo-de-insumos.png)
 
 ## How to read the diagram
 
@@ -81,7 +81,7 @@ An element is considered **confirmed** when at least three different centers des
 
 A request does not move supplies by itself. It is information that comes from outside and triggers actions inside the center: reserve (`A5`), pack (`A7`) and dispatch (`A8`). That is why it has its own state machine.
 
-![States of a request: received, answered with a reservation, partially fulfilled and fulfilled; from any of the first three it can be cancelled or expire (labels in Spanish)](../diagramas/solicitudes.png)
+![States of a request: received, answered with a reservation, partially fulfilled and fulfilled; from any of the first three it can be cancelled or expire](../diagramas/en/solicitudes.png)
 
 | Code | State | What it means |
 |---|---|---|

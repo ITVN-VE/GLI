@@ -53,3 +53,11 @@
 % de tamaño después de \\ ni admite \\ dentro de un grupo.
 \newcommand{\equipotexto}[3]{{\Large #1}\\[3pt]{\small\bfseries #2}\\[1pt]#3}
 
+
+% Idioma. Cada texto visible se escribe \tr{en español}{in English}.
+% build.sh compila cada diagrama dos veces: en español y, definiendo \ingles, en inglés.
+\ifdefined\ingles
+  \newcommand{\tr}[2]{#2}
+\else
+  \newcommand{\tr}[2]{#1}
+\fi

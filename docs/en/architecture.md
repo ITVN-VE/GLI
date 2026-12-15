@@ -44,7 +44,7 @@ The views say how the system is looked at. The critical areas say **where it can
 
 The system keeps the inventory of **one** collection center: what comes in, what is there, what goes out and who did each thing.
 
-![Flow of a supply in the collection center: it comes in from the donor, is checked, stored, reserved for a request, packed and sent out to a destination; what cannot be used becomes unsuitable goods and is passed on to another organization (labels in Spanish)](../diagramas/flujo-de-insumos.png)
+![Flow of a supply in the collection center: it comes in from the donor, is checked, stored, reserved for a request, packed and sent out to a destination; what cannot be used becomes unsuitable goods and is passed on to another organization](../diagramas/en/flujo-de-insumos.png)
 
 - **The flow of a supply is a state machine.** A supply comes in, is sorted, stored, reserved for a request, packed and sent out. Each step is an action that moves it from one state to another. It is described in the [supply flow](supply-flow.md).
 - **The inventory is made of movements.** Each action in the flow is recorded as a movement, with its quantity, its unit, who did it and when. Stock levels are calculated by adding up the movements, instead of being stored as a number that gets overwritten. *To be decided in the inventory model ADR.*
@@ -68,7 +68,7 @@ The system keeps the inventory of **one** collection center: what comes in, what
 
 This is the most delicate view of the system, because failures are part of the normal life of a center: power cuts, devices with no battery, Wi-Fi that does not reach every corner.
 
-![Replica with manual switch: normal operation, computer failure, and the computer coming back as a replica (labels in Spanish)](../diagramas/replica.png)
+![Replica with manual switch: normal operation, computer failure, and the computer coming back as a replica](../diagramas/en/replica.png)
 
 **What happens at the same time:**
 
@@ -122,7 +122,7 @@ When the supply classification exists, **the list of categories will also need i
 
 *On which devices does each part run, and how are they connected?*
 
-![Deployment model: the collection center's computer works as a local server and volunteers connect to it over the local network, without internet (labels in Spanish)](../diagramas/despliegue.png)
+![Deployment model: the collection center's computer works as a local server and volunteers connect to it over the local network, without internet](../diagramas/en/despliegue.png)
 
 | Device | Role | What it has installed | What it stores |
 |---|---|---|---|

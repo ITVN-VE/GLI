@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Compila los diagramas de la documentación y guarda las imágenes PNG en docs/diagramas/.
+# Compila los diagramas de la documentación en español y en inglés, y guarda las
+# imágenes PNG en docs/diagramas/ (español) y docs/diagramas/en/ (inglés).
 # Uso: ./build.sh            (todos los diagramas)
 #      ./build.sh replica    (solo replica.tex)
 set -euo pipefail
@@ -12,9 +13,14 @@ if [ ${#diagramas[@]} -eq 0 ]; then
   done
 fi
 
-mkdir -p build
+mkdir -p build ../en
 for d in "${diagramas[@]}"; do
   latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build "$d.tex" >/dev/null
   pdftoppm -png -r 200 -singlefile "build/$d.pdf" "../$d"
   echo "Generado: diagramas/$d.png"
+
+  latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build -jobname="$d-en" \
+    -usepretex='\def\ingles{}' "$d.tex" >/dev/null
+  pdftoppm -png -r 200 -singlefile "build/$d-en.pdf" "../en/$d"
+  echo "Generado: diagramas/en/$d.png"
 done

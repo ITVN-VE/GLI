@@ -7,7 +7,7 @@
 \newcommand{\telefonos}[2]{
   \foreach \i/\x in {1/0.3, 2/2.15, 3/4.0} {
     \node[equipo, minimum width=1.7cm, minimum height=1.3cm] (#1t\i) at (\x,-3.3)
-      {{\Large\faMobile*}\\[2pt]Voluntario};
+      {{\Large\faMobile*}\\[2pt]\tr{Voluntario}{Volunteer}};
     \draw[enlace] (#2.south) -- (#1t\i.north);
   }
 }
@@ -20,49 +20,49 @@
   \begin{scope}
     \coordinate (arriba1) at (2.15,1.55);
     \node[equipo] (a1) at (0,0)
-      {\equipotexto{\faLaptop}{Servidor principal}{Computadora\\Turno 1}};
+      {\equipotexto{\faLaptop}{\tr{Servidor principal}{Main server}}{\tr{Computadora\\Turno 1}{Computer\\Term 1}}};
     \node[equipo=naranja] (b1) at (4.3,0)
-      {\equipotexto{\faIcon{tablet-alt}}{Réplica}{Tablet del coordinador\\Turno 1}};
+      {\equipotexto{\faIcon{tablet-alt}}{\tr{Réplica}{Replica}}{\tr{Tablet del coordinador\\Turno 1}{Coordinator's tablet\\Term 1}}};
     \draw[copia] (a1.east) -- (b1.west);
-    \node[etiqueta, text=naranja, anchor=south] at ($(a1.north east)!0.5!(b1.north west)$) {Copia cada cambio};
+    \node[etiqueta, text=naranja, anchor=south] at ($(a1.north east)!0.5!(b1.north west)$) {\tr{Copia cada cambio}{Copies every change}};
     \telefonos{p1}{a1}
-    \node[nota] (n1) at (2.15,-5.1) {Los voluntarios trabajan con la computadora.\\Cada registro se copia en la tablet.};
+    \node[nota] (n1) at (2.15,-5.1) {\tr{Los voluntarios trabajan con la computadora.\\Cada registro se copia en la tablet.}{Volunteers work with the computer.\\Every record is copied to the tablet.}};
     \begin{pgfonlayer}{zonas}
       \node[zona, fit=(arriba1) (a1) (b1) (p1t1) (p1t3) (n1)] (z1) {};
     \end{pgfonlayer}
-    \node[titulozona=texto] at (z1.north west) {1. Funcionamiento normal};
+    \node[titulozona=texto] at (z1.north west) {\tr{1. Funcionamiento normal}{1. Normal operation}};
   \end{scope}
 
   % 2. Se apaga la computadora.
   \begin{scope}[xshift=8.7cm]
     \coordinate (arriba2) at (2.15,1.55);
     \node[equipo=gris, dashed, text=gris] (a2) at (0,0)
-      {\equipotexto{\faPowerOff}{Computadora}{Apagada\\o sin batería}};
+      {\equipotexto{\faPowerOff}{\tr{Computadora}{Computer}}{\tr{Apagada\\o sin batería}{Off or\\out of battery}}};
     \node[equipo] (b2) at (4.3,0)
-      {\equipotexto{\faIcon{tablet-alt}}{Nuevo servidor}{Tablet del coordinador\\Turno 2}};
+      {\equipotexto{\faIcon{tablet-alt}}{\tr{Nuevo servidor}{New server}}{\tr{Tablet del coordinador\\Turno 2}{Coordinator's tablet\\Term 2}}};
     \telefonos{p2}{b2}
-    \node[nota=azul] (n2) at (2.15,-5.1) {\faHandPointer\ El coordinador pulsa «Convertir en servidor».\\Los voluntarios pasan a trabajar con la tablet.};
+    \node[nota=azul] (n2) at (2.15,-5.1) {\faHandPointer\ \tr{El coordinador pulsa «Convertir en servidor».\\Los voluntarios pasan a trabajar con la tablet.}{The coordinator taps “Turn into server”.\\Volunteers switch to working with the tablet.}};
     \begin{pgfonlayer}{zonas}
       \node[zona, fit=(arriba2) (a2) (b2) (p2t1) (p2t3) (n2)] (z2) {};
     \end{pgfonlayer}
-    \node[titulozona=texto] at (z2.north west) {2. Se apaga la computadora};
+    \node[titulozona=texto] at (z2.north west) {\tr{2. Se apaga la computadora}{2. The computer shuts down}};
   \end{scope}
 
   % 3. Vuelve la computadora.
   \begin{scope}[xshift=17.4cm]
     \coordinate (arriba3) at (2.15,1.55);
     \node[equipo=naranja] (a3) at (0,0)
-      {\equipotexto{\faLaptop}{Réplica}{Computadora\\Turno 2}};
+      {\equipotexto{\faLaptop}{\tr{Réplica}{Replica}}{\tr{Computadora\\Turno 2}{Computer\\Term 2}}};
     \node[equipo] (b3) at (4.3,0)
-      {\equipotexto{\faIcon{tablet-alt}}{Servidor}{Tablet del coordinador\\Turno 2}};
+      {\equipotexto{\faIcon{tablet-alt}}{\tr{Servidor}{Server}}{\tr{Tablet del coordinador\\Turno 2}{Coordinator's tablet\\Term 2}}};
     \draw[copia] (b3.west) -- (a3.east);
-    \node[etiqueta, text=naranja, anchor=south] at ($(a3.north east)!0.5!(b3.north west)$) {Se pone al día};
+    \node[etiqueta, text=naranja, anchor=south] at ($(a3.north east)!0.5!(b3.north west)$) {\tr{Se pone al día}{Catches up}};
     \telefonos{p3}{b3}
-    \node[nota] (n3) at (2.15,-5.1) {La computadora ve un turno mayor que el suyo,\\deja de aceptar registros y pasa a ser réplica.};
+    \node[nota] (n3) at (2.15,-5.1) {\tr{La computadora ve un turno mayor que el suyo,\\deja de aceptar registros y pasa a ser réplica.}{The computer sees a higher term than its own,\\stops accepting records and becomes a replica.}};
     \begin{pgfonlayer}{zonas}
       \node[zona, fit=(arriba3) (a3) (b3) (p3t1) (p3t3) (n3)] (z3) {};
     \end{pgfonlayer}
-    \node[titulozona=texto] at (z3.north west) {3. Vuelve la computadora};
+    \node[titulozona=texto] at (z3.north west) {\tr{3. Vuelve la computadora}{3. The computer comes back}};
   \end{scope}
 
 \end{tikzpicture}

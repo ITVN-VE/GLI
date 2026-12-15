@@ -91,6 +91,7 @@ docs/diagramas/
 ├── flujo-de-insumos.png
 ├── replica.png
 ├── solicitudes.png
+├── en/                   ← las mismas imágenes, en inglés
 └── fuentes/              ← lo necesario para editarlas
     ├── build.sh
     ├── estilo.tex
@@ -102,7 +103,8 @@ docs/diagramas/
 
 - Cada diagrama se hace en LaTeX con TikZ, en un archivo `.tex` dentro de `fuentes/`, con el mismo nombre que su imagen.
 - Todos usan el estilo común de `estilo.tex` (colores, tipo de letra e iconos), para que se vean iguales. El azul se usa para los servidores y la red local, el naranja para las réplicas y el gris para lo inactivo o secundario. En los diagramas del flujo de insumos, los colores marcan las zonas del centro: verde para la entrada, azul para el inventario, naranja para la salida y rojo para lo que sale del camino principal.
-- Para generar las imágenes se ejecuta `docs/diagramas/fuentes/build.sh`. Crea un `.png` por diagrama en `diagramas/`, con fondo blanco para que se lea también en el modo oscuro de GitHub. Para generar solo uno: `build.sh replica`.
+- **Cada diagrama tiene una sola fuente para los dos idiomas.** Todo texto visible se escribe `\tr{en español}{in English}`, por ejemplo `\tr{Servidor local}{Local server}`, usando los términos del [glosario](../en/README.md#glossary). Así, un cambio en el dibujo llega a las dos versiones a la vez.
+- Para generar las imágenes se ejecuta `docs/diagramas/fuentes/build.sh`. Crea dos `.png` por diagrama, uno en `diagramas/` (español) y otro en `diagramas/en/` (inglés), con fondo blanco para que se lean también en el modo oscuro de GitHub. Para generar solo uno: `build.sh replica`. Después de compilar, conviene revisar la versión en inglés, porque un texto más largo puede salirse de su caja.
 - En el documento se enlaza el `.png` con una ruta relativa, por ejemplo desde un ADR: `![Descripción del diagrama](../diagramas/nombre.png)`. La descripción entre corchetes es obligatoria, porque es lo que leen los lectores de pantalla.
 - Se suben al repositorio los `.tex` y los `.png`. La carpeta `fuentes/build/` se genera al compilar y no se sube.
 
