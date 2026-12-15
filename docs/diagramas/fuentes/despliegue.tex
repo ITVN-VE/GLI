@@ -7,25 +7,25 @@
 \begin{tikzpicture}[diagrama, node distance=1.2cm and 0.6cm]
 
   \node[equipo, minimum width=4.4cm] (servidor)
-    {\equipotexto{\faLaptop}{Servidor local}{Computadora del centro\\Los datos se guardan en ella}};
+    {\equipotexto{\faLaptop}{\tr{Servidor local}{Local server}}{\tr{Computadora del centro\\Los datos se guardan en ella}{The center's computer\\The data is stored on it}}};
 
   \node[equipo, below left=1.9cm and 0.4cm of servidor] (vol1)
-    {\equipotexto{\faMobile*}{Voluntario}{Teléfono, navegador}};
+    {\equipotexto{\faMobile*}{\tr{Voluntario}{Volunteer}}{\tr{Teléfono, navegador}{Phone, browser}}};
   \node[equipo, below=1.9cm of servidor] (vol2)
-    {\equipotexto{\faMobile*}{Voluntario}{Teléfono, navegador}};
+    {\equipotexto{\faMobile*}{\tr{Voluntario}{Volunteer}}{\tr{Teléfono, navegador}{Phone, browser}}};
   \node[equipo, below right=1.9cm and 0.4cm of servidor] (coord)
-    {\equipotexto{\faMobile*\,\faLaptop}{Coordinador}{Teléfono o computadora,\\navegador}};
+    {\equipotexto{\faMobile*\,\faLaptop}{\tr{Coordinador}{Coordinator}}{\tr{Teléfono o computadora,\\navegador}{Phone or computer,\\browser}}};
 
   \draw[enlace] (servidor.south) -- (vol1.north);
   \draw[enlace] (servidor.south) -- (vol2.north);
   \draw[enlace] (servidor.south) -- (coord.north);
   \node[etiqueta, text=azul] at ($(servidor.south)!0.5!(vol2.north)$)
-    {\faWifi\ Red local (Wi-Fi), sin internet};
+    {\faWifi\ \tr{Red local (Wi-Fi), sin internet}{Local network (Wi-Fi), no internet}};
 
   \begin{pgfonlayer}{zonas}
     \node[zona=azul, fit=(servidor) (vol1) (vol2) (coord)] (centro) {};
   \end{pgfonlayer}
-  \node[titulozona=azul] at (centro.north west) {Centro de acopio};
+  \node[titulozona=azul] at (centro.north west) {\tr{Centro de acopio}{Collection center}};
 
 \end{tikzpicture}
 \end{document}

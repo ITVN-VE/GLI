@@ -15,18 +15,18 @@
 
 \begin{document}
 \begin{tikzpicture}[diagrama, x=1cm, y=1cm]
-  \node[estado=gris] (S1) at (0,0) {\cod{S1}Recibida};
-  \node[estado] (S2) at (4,0) {\cod{S2}Respondida};
-  \node[estado, minimum width=2.7cm] (S3) at (8.2,0) {\cod{S3}Parcialmente\\atendida};
-  \node[estado=verde, final] (S4) at (12.4,0) {\cod{S4}Atendida};
-  \node[estado=rojo, final, minimum width=2.7cm] (S5) at (6.1,-2.7) {\cod{S5}Cancelada\\o vencida};
-  \draw[paso] (S1) -- node[accion, above=4pt]{responder\\(compromiso)} (S2);
-  \draw[paso] (S2) -- node[accion, above=4pt]{enviar\\una parte} (S3);
-  \draw[paso] (S3) -- node[accion, above=4pt]{enviar\\el resto} (S4);
-  \draw[paso] (S2.north) to[out=40, in=140] node[accion, above]{enviar todo} (S4.north);
+  \node[estado=gris] (S1) at (0,0) {\cod{S1}\tr{Recibida}{Received}};
+  \node[estado] (S2) at (4,0) {\cod{S2}\tr{Respondida}{Answered}};
+  \node[estado, minimum width=2.7cm] (S3) at (8.2,0) {\cod{S3}\tr{Parcialmente\\atendida}{Partially\\fulfilled}};
+  \node[estado=verde, final] (S4) at (12.4,0) {\cod{S4}\tr{Atendida}{Fulfilled}};
+  \node[estado=rojo, final, minimum width=2.7cm] (S5) at (6.1,-2.7) {\cod{S5}\tr{Cancelada\\o vencida}{Cancelled\\or expired}};
+  \draw[paso] (S1) -- node[accion, above=4pt]{\tr{responder\\(compromiso)}{answer\\(reservation)}} (S2);
+  \draw[paso] (S2) -- node[accion, above=4pt]{\tr{enviar\\una parte}{send\\part of it}} (S3);
+  \draw[paso] (S3) -- node[accion, above=4pt]{\tr{enviar\\el resto}{send\\the rest}} (S4);
+  \draw[paso] (S2.north) to[out=40, in=140] node[accion, above]{\tr{enviar todo}{send everything}} (S4.north);
   \draw[paso] (S1.south) |- (S5.west);
   \draw[paso] (S2.south) -- (S5.north west);
   \draw[paso] (S3.south) -- (S5.north east);
-  \node[accion] at (2.2,-1.95) {cancelar o vencer};
+  \node[accion] at (2.2,-1.95) {\tr{cancelar o vencer}{cancel or expire}};
 \end{tikzpicture}
 \end{document}
