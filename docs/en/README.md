@@ -17,7 +17,8 @@ The project works in Spanish. This folder holds English translations of its main
 
 - **The ADRs** (*Architecture Decision Records*). All of them are still in *Proposed* status and change often. Each one will be translated when it is accepted. Meanwhile, the [architecture](architecture.md) document summarizes them and links to each one.
 - **The guides** in `docs/guias/`. They are written for the team, which works in Spanish.
-- **The diagram labels.** The diagrams are shared with the Spanish documents, so their labels are in Spanish. Each one has an English description.
+
+The diagrams are translated too. Each one has a single source for both languages, and its English image is in [`docs/diagramas/en/`](../diagramas/en/).
 
 ## How the translations are kept
 
